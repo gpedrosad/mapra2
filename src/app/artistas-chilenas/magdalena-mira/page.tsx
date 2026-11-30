@@ -11,11 +11,47 @@ export const metadata = perfilMetadata({
   slug: "magdalena-mira",
 });
 
+const FAQS: { question: string; answer: string }[] = [
+  {
+    question: "¿Quién fue Magdalena Mira?",
+    answer:
+      "Magdalena Mira Mena fue una pintora y escultora chilena. Nació en Santiago en 1859 y murió en la misma ciudad en 1930. Con su hermana menor, Aurora Mira, pertenece al primer grupo de mujeres de la sociedad chilena que expuso y recibió premios en los salones oficiales. Obtuvo medalla de oro en 1884 por el óleo La hermana de la caridad y medalla de honor en 1891. Este perfil es informativo.",
+  },
+  {
+    question: "¿Cuál es el nombre completo de Magdalena Mira?",
+    answer:
+      "Su nombre completo es Magdalena Mira Mena. Nació en Santiago el 30 de mayo de 1859 y murió en la misma ciudad el 14 de octubre de 1930. Era hija de Gregorio Mira, pintor aficionado que había tomado clases en cursos de Raymond Monvoisin.",
+  },
+  {
+    question: "¿Qué obras pintó Magdalena Mira?",
+    answer:
+      "Sus obras con nombre más citadas son La hermana de la caridad, el óleo con el que ganó medalla de oro en 1884, y Agripina Metello, la pintura que apareció en 1886 en la portada del número 59 de El Taller Ilustrado. Ese mismo año presentó dos retratos escultóricos que la prensa destacó. De su pintura, los retratos son lo más difundido; también hizo marinas, algunos paisajes y, temprano, pintura floral. Hay obra suya en el Museo Nacional de Bellas Artes, en la Pinacoteca de la Universidad de Concepción y en la pinacoteca del Banco BBVA.",
+  },
+  {
+    question: "¿Qué relación tiene Magdalena Mira con Aurora Mira?",
+    answer:
+      "Aurora Mira es su hermana menor. Las dos estudiaron con Juan Mochi, director de la Academia de Pintura, y el Museo Nacional de Bellas Artes las trata como pioneras: forman parte del primer grupo de mujeres chilenas que expuso y recibió premios en los salones oficiales. Antonio Romera las incluyó a ambas en la generación del medio siglo. Aurora quedó más asociada a flores, frutas y bodegones; Magdalena, además de pintar, hizo escultura. En 2007, Casas de Lo Matta reunió una retrospectiva de las dos, y en 2008 Ana Francisca Allamand publicó Magdalena y Aurora Mira: pioneras del arte femenino.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+
 export default function MagdalenaMiraPage() {
   return (
     <ProfilePage
       slug="magdalena-mira"
-      modified="2026-11-04"
+      modified="2026-11-30"
       h1="Magdalena Mira"
       kicker="Pintora y escultora de Santiago. Nació el 30 de mayo de 1859 y murió en la misma ciudad el 14 de octubre de 1930."
       description={DESCRIPTION}
@@ -68,6 +104,46 @@ export default function MagdalenaMiraPage() {
         obtuvo medalla de honor en la Exposición Nacional Artística del Salón
         Oficial.
       </p>
+      <h2 className="text-2xl font-semibold text-ink pt-2">Biografía de Magdalena Mira Mena en breve</h2>
+      <p>
+        Los hitos de su vida y de su obra, en orden, según los datos reunidos
+        en este perfil:
+      </p>
+      <ul className="list-disc pl-6 space-y-1">
+        <li>
+          1859: nace en Santiago el 30 de mayo, hija de Gregorio Mira, pintor
+          aficionado.
+        </li>
+        <li>
+          Formación: dibujo desde la infancia, luego alumna de Juan Francisco
+          González; con su hermana Aurora estudia con Juan Mochi, director de
+          la Academia de Pintura, y en escultura con José Miguel Blanco.
+        </li>
+        <li>
+          1883: muestra pinturas en público por primera vez, en el Salón
+          Oficial de Bellas Artes organizado por Pedro Lira y Ramón
+          Subercaseaux en el Congreso Nacional.
+        </li>
+        <li>1884: medalla de oro por el óleo La hermana de la caridad.</li>
+        <li>
+          1886: Agripina Metello aparece en la portada del número 59 de El
+          Taller Ilustrado; presenta además dos retratos escultóricos que la
+          prensa destaca.
+        </li>
+        <li>
+          1891: medalla de honor en la Exposición Nacional Artística del Salón
+          Oficial.
+        </li>
+        <li>1895: otra presencia en los salones, según el catálogo del museo.</li>
+        <li>
+          1910: su nombre vuelve en la Exposición Internacional de Bellas
+          Artes.
+        </li>
+        <li>
+          1930: figura en la colectiva del cincuentenario del museo y muere en
+          Santiago el 14 de octubre.
+        </li>
+      </ul>
       <h2 className="text-2xl font-semibold text-ink pt-2">Retrato, marina y la generación del medio siglo</h2>
       <p>
         De su pintura, los retratos son lo más difundido. También hizo marinas,
@@ -102,6 +178,23 @@ export default function MagdalenaMiraPage() {
         Ana Francisca Allamand, Magdalena y Aurora Mira: pioneras del arte
         femenino, de 2008.
       </p>
+      <h2 className="text-2xl font-semibold text-ink pt-2">Obras de Magdalena Mira</h2>
+      <ul className="list-disc pl-6 space-y-1">
+        <li>La hermana de la caridad: óleo, medalla de oro en 1884.</li>
+        <li>
+          Agripina Metello: pintura publicada en 1886 en la portada de El
+          Taller Ilustrado.
+        </li>
+        <li>Dos retratos escultóricos presentados en 1886.</li>
+        <li>
+          Géneros: retratos, lo más difundido de su pintura; marinas, algunos
+          paisajes y, en sus inicios, pintura floral.
+        </li>
+        <li>
+          Dónde hay obra: Museo Nacional de Bellas Artes, Pinacoteca de la
+          Universidad de Concepción y pinacoteca del Banco BBVA.
+        </li>
+      </ul>
       <h2 className="text-2xl font-semibold text-ink pt-2">Por qué sigue en el mapa</h2>
       <p>
         Magdalena Mira permite contar el siglo XIX con obras que tienen nombre.
@@ -141,6 +234,17 @@ export default function MagdalenaMiraPage() {
         </Link>
         .
       </p>
+      <h2 className="text-2xl font-semibold text-ink pt-2">Preguntas frecuentes</h2>
+      {FAQS.map((faq) => (
+        <div key={faq.question}>
+          <h3 className="text-xl font-semibold text-ink">{faq.question}</h3>
+          <p>{faq.answer}</p>
+        </div>
+      ))}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
     </ProfilePage>
   );
 }

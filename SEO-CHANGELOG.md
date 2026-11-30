@@ -1,5 +1,22 @@
 # SEO Changelog — mpedrosa.studio
 
+## 2026-11-30 — Contenido nuevo: boost de /artistas-chilenas/magdalena-mira (sin página nueva)
+
+### Página nueva: SKIP
+- No se crea página. Los huecos sin URL propia son mínimos: el cluster «pintores/artistas chilenos» suma ≈20 impr repartidas en 8 queries (ya descartado el 26/11 y el 28/11) y «escultoras chilenas» ronda las 4 impr.
+- La demanda que rankea mal («obras de carmen aldunate», 27 impr, p78) ya tiene página propia (`/artistas-chilenas/carmen-aldunate`) y queda como próximo boost.
+
+### `src/app/artistas-chilenas/magdalena-mira/page.tsx`
+- GSC 28 d (al 28/11): 138 impr, 0 clics, pos 9,4. Queries 90 d en esta URL: «magdalena mira» 36 impr p2,2; «magdalena mira mena» 8 impr p5,2; «magdalena mira obras» 1 impr p4,0. «magdalena mira biografia» (1 impr) hoy la rankea `/artistas-chilenas/aurora-mira` en p73: señal de que faltaba una biografía explícita en esta página.
+- Nueva sección h2 «Biografía de Magdalena Mira Mena en breve» (antes de «Retrato, marina y la generación del medio siglo»): lista cronológica de 9 hitos (1859, formación, 1883, 1884, 1886, 1891, 1895, 1910, 1930) tomados solo del texto existente. Apunta a «magdalena mira biografia» y «magdalena mira mena».
+- Nueva sección h2 «Obras de Magdalena Mira» (antes de «Por qué sigue en el mapa»): obras con nombre (La hermana de la caridad, Agripina Metello, retratos escultóricos de 1886), géneros y colecciones con obra (MNBA, Pinacoteca UdeC, pinacoteca del Banco BBVA). Apunta a «magdalena mira obras».
+- Nuevo bloque «Preguntas frecuentes» al final, con 4 FAQs (quién fue, nombre completo, qué obras pintó, relación con Aurora Mira) y JSON-LD FAQPage, con el mismo patrón que el perfil de Totoy Zamudio.
+- Sin datos biográficos nuevos: solo reorganización y resumen de hechos ya presentes en el perfil.
+- TITLE, DESCRIPTION, h1 y kicker sin cambios (rutina CTR aparte).
+- `modified`: 2026-11-04 → 2026-11-30.
+
+Medir: 2026-12-14 (14 d) y 2026-12-28 (28 d)
+
 ## 2026-11-28 — Contenido nuevo: sin página nueva (skip) y refuerzo del perfil de Totoy Zamudio
 
 ### Página nueva: SKIP
