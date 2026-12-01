@@ -2,6 +2,23 @@
 
 Cada entrada: URL, consulta objetivo, métricas antes (GSC, sc-domain:mpedrosa.studio), cambio, fecha y fecha de medición (+14 días).
 
+## 2026-12-01 — CTR 2026-12-01: perfiles de Celia Castro y Aurora Mira
+
+Search Console (último día completo 2026-11-30). 90d: 33 clics / 1.464 impr / CTR 2.25 % / pos 11.7. 7d (2026-11-24..2026-11-30): 6 clics / 236 impr / CTR 2.54 % / pos 16.3 vs prev7 (2026-11-17..2026-11-23): 2 clics / 192 impr / CTR 1.04 % / pos 15.1. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-15 (14 d).
+
+### `/artistas-chilenas/celia-castro`
+
+Antes: 28d (2026-11-03..2026-11-30): 0 clics / 131 impr / CTR 0.00 % / pos 5.5; 7d 0/12 vs prev7 0/17. Consultas: «celia castro» 0 clics/53 impr, pos 2.7; «celia castro pintora chilena» 0 clics/5 impr, pos 1.4; «celia castro pinturas» 0 clics/5 impr, pos 23.2; «celia castro artista» 0 clics/2 impr, pos 1.0.
+Consulta objetivo: «celia castro». Title `Celia Castro, pintora chilena (1860-1930)` → `Celia Castro, pintora chilena pionera (1860-1930)`. Meta → «Celia Castro (1860-1930), pintora chilena de Quillota: primera mujer becada por el Estado para estudiar arte en Europa. Su vida, premios y sus pinturas.». H1: igual. Motivo: Mantiene «celia castro pintora chilena» al inicio y suma un rasgo distintivo. La meta destaca la beca estatal a Europa, un hecho del texto, y cubre «celia castro pinturas» para competir por el clic en búsquedas de nombre.
+Modelo: claude-opus-5-5. Aplicado 2026-12-01. Medir 2026-12-15 (14 d).
+
+### `/artistas-chilenas/aurora-mira`
+
+Antes: 28d (2026-11-03..2026-11-30): 0 clics / 81 impr / CTR 0.00 % / pos 7.5; 7d 0/0 vs prev7 0/2. Consultas: «aurora mira» 0 clics/21 impr, pos 4.6; «aurora mira mena» 0 clics/4 impr, pos 11.5; «magdalena mira» 0 clics/1 impr, pos 80.0.
+Consulta objetivo: «aurora mira». Title `Aurora Mira, pintora de flores y bodegones (1863-1939)` → `Aurora Mira Mena (1863-1939): pintora chilena de flores`. Meta → «Aurora Mira Mena (1863-1939), pintora chilena de flores, bodegones y retratos, hermana de Magdalena Mira y alumna de Juan Mochi. Su vida, obra y premios.». H1: igual. Motivo: Incluye el nombre completo «aurora mira mena» y «chilena» en el title. La meta suma vínculos que dan contexto y desambiguan: la hermana Magdalena Mira y su maestro Juan Mochi.
+Modelo: claude-opus-5-5. Aplicado 2026-12-01. Medir 2026-12-15 (14 d).
+
+
 ## 2026-11-23 — Revisión 2026-11-23 (sin cambios de contenido): medición test Opus 5.5 y revisión de perfiles
 
 Search Console (último día 2026-11-22). 90d: 26 clics / 1.193 impr / CTR 2.18 % / pos 10.7. 7d (2026-11-16..2026-11-22): 1 clics / 178 impr / CTR 0.56 % / pos 15.1 vs prev7 (2026-11-09..2026-11-15): 4 clics / 242 impr / CTR 1.65 % / pos 13.7. Opus 5.5 revisó las páginas candidatas y las dejó en «skipped» (sin cambios de contenido). Congeladas y no tocadas: lotes 2026-11-21 (hasta 11-28), tienda #40 (hasta 11-26) y lotes 11-10 (hasta 11-24). GA4: conector sigue pidiendo reautenticación. Medir el 2026-12-07.

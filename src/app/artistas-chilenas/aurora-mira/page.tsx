@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ProfilePage, perfilMetadata } from "../ui";
 
-const TITLE = "Aurora Mira, pintora de flores y bodegones (1863-1939)";
+const TITLE = "Aurora Mira Mena (1863-1939): pintora chilena de flores";
 const DESCRIPTION =
-  "Aurora Mira Mena (1863-1939), pintora chilena de flores y bodegones. Biografía, premios y dónde ver su obra en el Museo Nacional de Bellas Artes.";
+  "Aurora Mira Mena (1863-1939), pintora chilena de flores, bodegones y retratos, hermana de Magdalena Mira y alumna de Juan Mochi. Su vida, obra y premios.";
 
 export const metadata = perfilMetadata({
   title: TITLE,
@@ -15,7 +15,7 @@ export default function AuroraMiraPage() {
   return (
     <ProfilePage
       slug="aurora-mira"
-      modified="2026-11-04"
+      modified="2026-12-01"
       h1="Aurora Mira"
       kicker="Pintora de Santiago, hermana de Magdalena Mira. Nació en 1863 y murió en Santiago en diciembre de 1939."
       description={DESCRIPTION}
