@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ProfilePage, perfilMetadata } from "../ui";
 
-const TITLE = "Celia Castro, pintora chilena (1860-1930)";
+const TITLE = "Celia Castro, pintora chilena pionera (1860-1930)";
 const DESCRIPTION =
-  "Celia Castro (1860-1930), de Quillota, una de las primeras pintoras profesionales de Chile. Biografía, premios y dónde ver su obra en museos y pinacotecas.";
+  "Celia Castro (1860-1930), pintora chilena de Quillota: primera mujer becada por el Estado para estudiar arte en Europa. Su vida, premios y sus pinturas.";
 
 export const metadata = perfilMetadata({
   title: TITLE,
@@ -15,7 +15,7 @@ export default function CeliaCastroPage() {
   return (
     <ProfilePage
       slug="celia-castro"
-      modified="2026-11-04"
+      modified="2026-12-01"
       h1="Celia Castro"
       kicker="Pintora de Quillota, una de las primeras profesionales del país. Nació en 1860 y murió en Viña del Mar el 11 de junio de 1930."
       description={DESCRIPTION}
