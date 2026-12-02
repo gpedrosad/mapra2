@@ -1,5 +1,22 @@
 # SEO Changelog — mpedrosa.studio
 
+## 2026-12-02 — Contenido nuevo: sección de obras y FAQ en el perfil de Carmen Aldunate (sin página nueva)
+
+### Nueva página: SKIP
+- No se crea ninguna página. La demanda sin URL sigue siendo demasiado baja y queda fuera del foco: pintores/artistas chilenos en general ≈25 impresiones repartidas en 8 queries y escultoras ≈7 impresiones.
+- Lo que sí tiene demanda ya cuenta con perfil: `/artistas-chilenas/lily-garafulic` y `/artistas-chilenas/carmen-aldunate`.
+
+### `src/app/artistas-chilenas/carmen-aldunate/page.tsx`
+- Motivo: es la demanda peor resuelta del sitio en relación con su volumen (90 d): «obras de carmen aldunate» 29 impr, pos. 76; «carmen aldunate hijos» 6 impr, pos. 37; «carmen aldunate» 2 impr, pos. 57,5; «carmen aldunate obras» 1 impr, pos. 47. Hasta ahora el perfil citaba las obras dentro de párrafos y no tenía una sección de obras ni FAQ.
+- Nuevo `<h2>` «Obras de Carmen Aldunate», ubicado antes de «Obra en colecciones públicas». Es una lista de 5 ítems que resume lo que el perfil ya publicaba: Fin de fiesta II, Tan callando, La mesa del comedor, Mujeres en pórtico y Mujer raíz, cada uno con técnica, año y ubicación tal como figuraban en el texto. No se agregó ninguna obra nueva.
+- Nuevo párrafo para «carmen aldunate hijos». Aclara que el perfil se centra en su trayectoria artística y en lo que informa el Museo Nacional de Bellas Artes, y que no publica datos de su vida familiar. No se agregó ningún dato privado.
+- Nueva constante `FAQS` con 4 preguntas y `faqSchema` (FAQPage), con el mismo patrón que `magdalena-mira`. Las preguntas son: quién fue, obras más conocidas (con la aclaración de que su obra no se vende en este sitio), dónde ver su obra (solo las colecciones ya nombradas) y cuándo murió (25-09-2026, informado por el MNBA, a los 86 años). Se renderizan como sección «Preguntas frecuentes» más JSON-LD dentro de `ProfilePage`.
+- `modified` pasa de 2026-10-24 a 2026-12-02.
+- Sin cambios en TITLE, DESCRIPTION, h1 ni `person`. Tampoco hay enlaces nuevos: ya enlazaba roser-bru, gracia-barrios, pintoras-chilenas, mujeres-artistas-chilenas y artistas-chilenas.
+- Pendiente manual: actualizar `src/lib/sitemap-lastmod.ts` para `/artistas-chilenas/carmen-aldunate` a "2026-12-02", si la entrada existe.
+
+Medir: 2026-12-16 (14 d) y 2026-12-30 (28 d)
+
 ## 2026-12-01 — CTR 2026-12-01: perfiles de Celia Castro y Aurora Mira
 
 Search Console (último día completo 2026-11-30). 90d: 33 clics / 1.464 impr / CTR 2.25 % / pos 11.7. 7d (2026-11-24..2026-11-30): 6 clics / 236 impr / CTR 2.54 % / pos 16.3 vs prev7 (2026-11-17..2026-11-23): 2 clics / 192 impr / CTR 1.04 % / pos 15.1. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-15 (14 d).
