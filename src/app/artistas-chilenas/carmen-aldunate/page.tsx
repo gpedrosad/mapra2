@@ -11,11 +11,47 @@ export const metadata = perfilMetadata({
   slug: "carmen-aldunate",
 });
 
+const FAQS: { question: string; answer: string }[] = [
+  {
+    question: "¿Quién fue Carmen Aldunate?",
+    answer:
+      "Carmen Zita Aldunate Salas fue una pintora y dibujante chilena. Nació en Viña del Mar el 10 de febrero de 1940. Estudió en la Escuela de Bellas Artes de la Universidad Católica y en la Facultad de Bellas Artes de la Universidad de Chile, e hizo estudios de posgrado en el Departamento de Arte de la Universidad de California en Davis. Durante más de seis décadas trabajó la figura humana, en especial la mujer, con un lenguaje que la Academia Chilena de Bellas Artes describe como una combinación de lo figurativo, lo onírico y lo simbólico. Desde 2004 fue miembro de número de esa academia. Este perfil es informativo.",
+  },
+  {
+    question: "¿Cuáles son las obras más conocidas de Carmen Aldunate?",
+    answer:
+      "Entre las obras con nombre que reúne este perfil están Fin de fiesta II (1991-1992), óleo sobre tela; Tan callando (1979), técnica mixta; y La mesa del comedor (1972), témpera, las tres en el Museo Nacional de Bellas Artes. También Mujeres en pórtico (1989), un tríptico mural en el Hospital del Trabajador de Antofagasta, de la Asociación Chilena de Seguridad, y Mujer raíz, óleo sobre tela y madera, que conserva la Pinacoteca de la Universidad de Concepción. La obra de Carmen Aldunate no se vende en este sitio.",
+  },
+  {
+    question: "¿Dónde se puede ver la obra de Carmen Aldunate?",
+    answer:
+      "Hay obra suya en el Museo Nacional de Bellas Artes, en el Museo de Artes Visuales de Santiago (pasteles de 1978 y 1989, entre ellos Represión), en la Pinacoteca de la Universidad de Concepción, en el Hospital del Trabajador de Antofagasta, de la Asociación Chilena de Seguridad, en la colección de la Compañía Cervecerías Unidas y en la University of Essex Collection of Latin American Art. Como referencia práctica, conviene consultar a cada institución qué piezas están en exhibición. Su obra no se vende en este sitio.",
+  },
+  {
+    question: "¿Cuándo murió Carmen Aldunate?",
+    answer:
+      "El Museo Nacional de Bellas Artes informó su fallecimiento el 25 de septiembre de 2026, a los 86 años. Había nacido en Viña del Mar el 10 de febrero de 1940.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+
 export default function CarmenAldunatePage() {
   return (
     <ProfilePage
       slug="carmen-aldunate"
-      modified="2026-10-24"
+      modified="2026-12-02"
       h1="Carmen Aldunate"
       kicker="Pintora y dibujante nacida en Viña del Mar el 10 de febrero de 1940. El Museo Nacional de Bellas Artes confirmó su fallecimiento el 25 de septiembre de 2026."
       description={DESCRIPTION}
@@ -104,6 +140,32 @@ export default function CarmenAldunatePage() {
         mira el arte desde el Biobío, ese vínculo con la pinacoteca y con una
         sala de la ciudad es un dato concreto, no una nota al pie.
       </p>
+      <h2 className="text-2xl font-semibold text-ink pt-2">Obras de Carmen Aldunate</h2>
+      <p>
+        Un resumen de las obras con nombre citadas en este perfil, con su
+        técnica, su año y el lugar donde están:
+      </p>
+      <ul className="list-disc pl-6 space-y-1">
+        <li>
+          Fin de fiesta II: óleo sobre tela, 1991-1992. Museo Nacional de
+          Bellas Artes.
+        </li>
+        <li>Tan callando: técnica mixta, 1979. Museo Nacional de Bellas Artes.</li>
+        <li>La mesa del comedor: témpera, 1972. Museo Nacional de Bellas Artes.</li>
+        <li>
+          Mujeres en pórtico: tríptico mural, 1989. Hospital del Trabajador de
+          Antofagasta, de la Asociación Chilena de Seguridad.
+        </li>
+        <li>
+          Mujer raíz: óleo sobre tela y madera. Pinacoteca de la Universidad de
+          Concepción.
+        </li>
+      </ul>
+      <p>
+        Este perfil se centra en la trayectoria artística de Carmen Aldunate y
+        en lo que informa el Museo Nacional de Bellas Artes. No publica datos
+        de su vida familiar.
+      </p>
       <h2 className="text-2xl font-semibold text-ink pt-2">Obra en colecciones públicas</h2>
       <p>
         El Museo Nacional de Bellas Artes guarda, entre otras piezas, Fin de
@@ -178,6 +240,17 @@ export default function CarmenAldunatePage() {
         </Link>
         . No es obra de Aldunate.
       </p>
+      <h2 className="text-2xl font-semibold text-ink pt-2">Preguntas frecuentes sobre Carmen Aldunate</h2>
+      {FAQS.map((faq) => (
+        <div key={faq.question}>
+          <h3 className="text-lg font-semibold text-ink">{faq.question}</h3>
+          <p>{faq.answer}</p>
+        </div>
+      ))}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
     </ProfilePage>
   );
 }

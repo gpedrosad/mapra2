@@ -52,7 +52,7 @@ const LASTMOD: Record<string, string> = {
   "/artistas-chilenas/matilde-perez": "2026-11-09",
   "/artistas-chilenas/gracia-barrios": "2026-10-28",
   "/artistas-chilenas/roser-bru": "2026-10-28",
-  "/artistas-chilenas/carmen-aldunate": "2026-10-24",
+  "/artistas-chilenas/carmen-aldunate": "2026-12-02",
   "/artistas-chilenas/totoy-zamudio": "2026-10-24",
   "/artistas-chilenas/pintoras-chilenas-contemporaneas": "2026-10-30",
   "/cuadros": "2026-11-08",
