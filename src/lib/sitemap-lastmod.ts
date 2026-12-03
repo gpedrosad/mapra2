@@ -32,7 +32,7 @@ const LASTMOD: Record<string, string> = {
   "/guias/elegir-cuadro-para-el-comedor": "2026-11-08",
   "/guias/oleo-vs-acrilico": "2026-11-08",
   "/guias/cuidar-y-colgar-pintura-al-oleo": "2026-11-10",
-  "/guias/que-es-el-impresionismo-figurativo": "2026-10-30",
+  "/guias/que-es-el-impresionismo-figurativo": "2026-12-03",
   "/guias/como-encargar-una-pintura": "2026-11-08",
   "/guias/cuanto-cuesta-un-cuadro-original-en-chile": "2026-11-08",
   "/comprar-arte-chile": "2026-10-27",

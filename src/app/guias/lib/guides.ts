@@ -94,10 +94,10 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "que-es-el-impresionismo-figurativo",
-    title: "Qué es el impresionismo figurativo: definición y ejemplos",
+    title: "Impresionismo figurativo: qué es, rasgos y ejemplos",
     description:
-      "Qué es el impresionismo figurativo: figura reconocible, pincelada suelta y luz del momento. Ejemplos: bosque con troncos y casas de día y de noche.",
-    modified: "2026-11-07",
+      "Reconoce el impresionismo figurativo: figura reconocible, pincelada suelta y luz del momento, con ejemplos de bosque y casas de día y de noche.",
+    modified: "2026-12-03",
     imageKey: "bosque",
     imageAlt: "Paisaje al óleo en clave de impresionismo figurativo",
     ctaTitle: "¿Quieres ver este lenguaje en una tela?",
