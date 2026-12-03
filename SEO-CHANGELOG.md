@@ -1,5 +1,16 @@
 # SEO Changelog — mpedrosa.studio
 
+## 2026-12-03 — CTR 2026-12-03: guía de impresionismo figurativo
+
+Search Console (último día completo 2026-12-02). 90d: 35 clics / 1.550 impr / CTR 2.26 % / pos 11.9. 7d (2026-11-26..2026-12-02): 8 clics / 265 impr / CTR 3.02 % / pos 16.5 vs prev7 (2026-11-19..2026-11-25): 2 clics / 201 impr / CTR 1.0 % / pos 14.5. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-17 (14 d).
+
+### `/guias/que-es-el-impresionismo-figurativo`
+
+Antes: 28d (2026-11-05..2026-12-02): 1 clics / 35 impr / CTR 2.86 % / pos 5.2; 7d 0/12 vs prev7 0/6. Consultas: «impresionismo figurativo» 0 clics/19 impr, pos 3.4; «expresionismo figurativo» 0 clics/1 impr, pos 65.0.
+Consulta objetivo: «impresionismo figurativo». Title `Qué es el impresionismo figurativo: definición y ejemplos` → `Impresionismo figurativo: qué es, rasgos y ejemplos`. Meta → «Reconoce el impresionismo figurativo: figura reconocible, pincelada suelta y luz del momento, con ejemplos de bosque y casas de día y de noche.». H1: igual. Motivo: La consulta exacta queda al inicio del title, y el title y la meta prometen rasgos concretos y ejemplos para destacar en pos 3,4. La muestra es chica (19 impr) y hay una edición reciente (07/11), así que conviene medir el efecto con cautela.
+Modelo: claude-opus-5-5. Aplicado 2026-12-03. Medir 2026-12-17 (14 d).
+
+
 ## 2026-12-02 — Contenido nuevo: sección de obras y FAQ en el perfil de Carmen Aldunate (sin página nueva)
 
 ### Nueva página: SKIP
