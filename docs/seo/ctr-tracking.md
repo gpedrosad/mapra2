@@ -2,6 +2,17 @@
 
 Cada entrada: URL, consulta objetivo, métricas antes (GSC, sc-domain:mpedrosa.studio), cambio, fecha y fecha de medición (+14 días).
 
+## 2026-12-05 — CTR 2026-12-05: perfil de Totoy Zamudio
+
+Search Console (último día completo 2026-12-04). 90d: 38 clics / 1.619 impr / CTR 2.35 % / pos 11.9. 7d (2026-11-28..2026-12-04): 9 clics / 262 impr / CTR 3.44 % / pos 14.6 vs prev7 (2026-11-21..2026-11-27): 4 clics / 226 impr / CTR 1.77 % / pos 16.5. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-19 (14 d).
+
+### `/artistas-chilenas/totoy-zamudio`
+
+Antes: 28d (2026-11-07..2026-12-04): 1 clics / 91 impr / CTR 1.10 % / pos 8.2; 7d 0/40 vs prev7 0/21. Consultas: «totoy zamudio» 1 clics/17 impr, pos 13.8; «totoy zamudio biografia» 0 clics/17 impr, pos 7.5; «totoy zamudio esposa» 0 clics/4 impr, pos 11.0; «jose manuel zamudio» 0 clics/3 impr, pos 3.7.
+Consulta objetivo: «totoy zamudio biografia». Title `Totoy Zamudio, pintor chileno (Santiago, 1972)` → `Totoy Zamudio: biografía del pintor chileno (Santiago, 1972)`. Meta → «Conoce la biografía de Totoy Zamudio (José Manuel Zamudio), pintor nacido en Santiago en 1972: estudios en Finis Terrae y Barcelona, exposiciones y obra.». H1: igual. Motivo: «totoy zamudio biografia» tiene 17 impresiones en posición 7,5 y 0 clics. El título y la meta ahora dicen «biografía» y repiten los nombres buscados («totoy zamudio», «jose manuel zamudio», «pintor»), usando solo datos que ya están en la página.
+Modelo: claude-opus-5-5. Aplicado 2026-12-05. Medir 2026-12-19 (14 d).
+
+
 ## 2026-12-03 — CTR 2026-12-03: guía de impresionismo figurativo
 
 Search Console (último día completo 2026-12-02). 90d: 35 clics / 1.550 impr / CTR 2.26 % / pos 11.9. 7d (2026-11-26..2026-12-02): 8 clics / 265 impr / CTR 3.02 % / pos 16.5 vs prev7 (2026-11-19..2026-11-25): 2 clics / 201 impr / CTR 1.0 % / pos 14.5. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-17 (14 d).
