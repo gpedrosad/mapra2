@@ -6,8 +6,9 @@ import ItemListJsonLd from "../components/seo/ItemListJsonLd";
 import { listGalleryArtworks } from "@/lib/managed-image-store";
 import { getOgImageUrl } from "@/lib/cloudinary";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+const BASE_URL = SITE_URL;
 
 export const metadata: Metadata = {
   title: {

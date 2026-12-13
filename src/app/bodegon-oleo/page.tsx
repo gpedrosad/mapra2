@@ -11,8 +11,9 @@ import {
 } from "../components/seo/GuideParts";
 import { getOgImageUrl } from "@/lib/cloudinary";
 import { listPaintingsByTheme, paintingItemUrl } from "@/lib/seo-artworks";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+const BASE_URL = SITE_URL;
 
 const FAQS = [
   {

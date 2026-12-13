@@ -4,31 +4,32 @@
 
 ## Páginas principales
 
-- [Inicio](https://mpedrosa.studio/): Portafolio oficial de Marcela Pedrosa
-- [Marcela Pedrosa](https://mpedrosa.studio/marcela-pedrosa): Biografía y trayectoria
-- [Pinturas](https://mpedrosa.studio/pinturas): Galería de obras originales en óleo
-- [Cerámica gres](https://mpedrosa.studio/esculturas): Piezas de cerámica artística
-- [Prensa](https://mpedrosa.studio/prensa): Exposiciones y menciones
-- [Contacto](https://mpedrosa.studio/contacto): Encargos y consultas
+- [Inicio](https://marcelapedrosa.com/): Portafolio oficial de Marcela Pedrosa
+- [Marcela Pedrosa](https://marcelapedrosa.com/marcela-pedrosa): Biografía y trayectoria
+- [Pinturas](https://marcelapedrosa.com/pinturas): Galería de obras originales en óleo
+- [Cerámica gres](https://marcelapedrosa.com/esculturas): Piezas de cerámica artística
+- [Prensa](https://marcelapedrosa.com/prensa): Exposiciones y menciones
+- [Contacto](https://marcelapedrosa.com/contacto): Encargos y consultas
 
 ## Comprar y encargar
 
-- [Comprar cuadros al óleo en Chile](https://mpedrosa.studio/comprar-cuadros-al-oleo-chile): envío dentro del país
-- [Comprar pintura en Concepción](https://mpedrosa.studio/comprar-pintura-concepcion): compra en la ciudad
-- [Pinturas originales a la venta](https://mpedrosa.studio/pinturas): galería con ficha por obra
-- [Cuadros para living](https://mpedrosa.studio/cuadros-para-living): obras con medidas publicadas
-- [Encargar una pintura](https://mpedrosa.studio/encargos-pintura)
-- [Galería de arte en Concepción](https://mpedrosa.studio/galeria-arte-concepcion)
-- [Tiempos de entrega](https://mpedrosa.studio/tiempos-de-entrega)
+- [Comprar cuadros al óleo en Chile](https://marcelapedrosa.com/comprar-cuadros-al-oleo-chile): envío dentro del país
+- [Comprar pintura en Concepción](https://marcelapedrosa.com/comprar-pintura-concepcion): compra en la ciudad
+- [Pinturas originales a la venta](https://marcelapedrosa.com/pinturas): galería con ficha por obra
+- [Cuadros para living](https://marcelapedrosa.com/cuadros/para-living): obras con medidas publicadas
+- [Encargar una pintura](https://marcelapedrosa.com/encargos-pintura)
+- [Galería de arte en Concepción](https://marcelapedrosa.com/galeria-arte-concepcion)
+- [Tiempos de entrega](https://marcelapedrosa.com/tiempos-de-entrega)
 
 ## Arte y pintura en Concepción
 
-- [Pintora en Concepción](https://mpedrosa.studio/pintora-concepcion)
-- [Arte en Concepción](https://mpedrosa.studio/arte-concepcion)
-- [Pintura de fachadas y bosques](https://mpedrosa.studio/pintura-fachadas-concepcion)
-- [Artista visual Biobío](https://mpedrosa.studio/artista-visual-biobio)
-- [Taller de arte en Concepción](https://mpedrosa.studio/taller-arte-concepcion)
-- [Óleo sobre tela Chile](https://mpedrosa.studio/oleo-sobre-tela-chile)
-- [Impresionismo figurativo Chile](https://mpedrosa.studio/impresionismo-figurativo-chile)
-- [Mujeres artistas chilenas](https://mpedrosa.studio/mujeres-artistas-chilenas)
-- [Cerámica artística Concepción](https://mpedrosa.studio/ceramica-artistica-concepcion)
+- [Pintora en Concepción](https://marcelapedrosa.com/pintora-concepcion)
+- [Arte en Concepción](https://marcelapedrosa.com/arte-concepcion)
+- [Pintura de fachadas y bosques](https://marcelapedrosa.com/pintura-fachadas-concepcion)
+- [Artista visual Biobío](https://marcelapedrosa.com/artista-visual-biobio)
+- [Taller de arte en Concepción](https://marcelapedrosa.com/taller-arte-concepcion)
+- [Óleo sobre tela Chile](https://marcelapedrosa.com/oleo-sobre-tela-chile)
+- [Impresionismo figurativo Chile](https://marcelapedrosa.com/impresionismo-figurativo-chile)
+- [Pintoras chilenas](https://marcelapedrosa.com/pintoras-chilenas)
+- [Mujeres artistas chilenas](https://marcelapedrosa.com/mujeres-artistas-chilenas)
+- [Cerámica artística Concepción](https://marcelapedrosa.com/ceramica-artistica-concepcion)

@@ -12,8 +12,9 @@ import {
 } from "../components/seo/GuideParts";
 import { getOgImageUrl } from "@/lib/cloudinary";
 import { listCatalogPaintings, paintingItemUrl, type SeoTheme } from "@/lib/seo-artworks";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+const BASE_URL = SITE_URL;
 
 const GROUPS: Array<{ theme: SeoTheme; title: string; href: string }> = [
   { theme: "retrato", title: "Retratos", href: "/retratos-al-oleo" },

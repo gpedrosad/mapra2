@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import ContactForm from "../components/ContactForm";
 import Footer from "../components/Footer";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+const BASE_URL = SITE_URL;
 
 export const metadata: Metadata = {
   title: {
