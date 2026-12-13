@@ -43,7 +43,7 @@ type I18nParams = Record<string, string | number>;
 const CATEGORIES = [
   { href: "/pinturas", label: "Pintura" },
   { href: "/esculturas", label: "Cerámica" },
-  { href: "/esculturas", label: "Artesanía" },
+  { href: "/encargos-pintura", label: "Encargos" },
 ] as const;
 
 export default function ArtistHero({

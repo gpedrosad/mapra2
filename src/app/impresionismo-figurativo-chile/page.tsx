@@ -546,7 +546,7 @@ export default async function ImpresionismoFigurativoChilePage() {
                 <p className="text-sm text-ink-muted mt-1">La técnica de estas pinturas</p>
               </Link>
               <Link
-                href="/prensa"
+                href="/marcela-pedrosa"
                 className="block p-4 rounded-lg border border-line hover:border-brand hover:bg-surface transition-colors"
               >
                 <span className="font-medium text-ink">Sobre la Artista →</span>

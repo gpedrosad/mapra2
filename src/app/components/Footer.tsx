@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { FiMail } from "react-icons/fi";
 import { FaWhatsapp, FaInstagram } from "react-icons/fa";
 import { useLanguage } from "./LanguageContext";
@@ -125,14 +126,35 @@ export default function Footer({
             { href: "/comprar-pintura-concepcion", label: "Comprar pintura" },
             { href: "/arte-concepcion", label: "Arte en Concepción" },
             { href: "/encargos-pintura", label: "Encargos" },
+            { href: "/ceramica-artistica-concepcion", label: "Cerámica artística" },
           ].map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="hover:text-white hover:underline underline-offset-4 decoration-white/40 transition-colors"
             >
               {item.label}
-            </a>
+            </Link>
+          ))}
+        </nav>
+
+        {/* Enlaces de información y políticas */}
+        <nav
+          aria-label="Información y políticas"
+          className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-white/70"
+        >
+          {[
+            { href: "/tiempos-de-entrega", label: "Tiempos de entrega" },
+            { href: "/devoluciones", label: "Política de Devolución" },
+            { href: "/privacidad", label: "Política de Privacidad" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="hover:text-white hover:underline underline-offset-4 decoration-white/40 transition-colors"
+            >
+              {item.label}
+            </Link>
           ))}
         </nav>
 
