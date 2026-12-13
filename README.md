@@ -5,6 +5,12 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 Paleta y tipografía del sitio: ver [`docs/BRAND.md`](docs/BRAND.md).  
 Tokens en código: `src/app/globals.css` (`--cream`, `--brand`, `--ink`, etc.).
 
+## Dominio de producción
+
+- Dominio canónico: **`https://mpedrosa.studio`** (sin `www`), centralizado en `SITE_URL` dentro de `src/lib/site.ts` (override opcional con `NEXT_PUBLIC_SITE_URL`).
+- `"marcelapedrosa"` es la marca, no el dominio: no usar `https://marcelapedrosa.com` como `SITE_URL`, canonical, `metadataBase`, sitemap, JSON-LD ni en `public/llms.txt` (su HTTPS falla). El correo de contacto sí es `contacto@marcelapedrosa.com`.
+- Más detalle sobre dónde se define y consume el dominio en el repo: ver [`AGENTS.md`](AGENTS.md).
+
 ## Getting Started
 
 First, run the development server:
