@@ -11,10 +11,10 @@ const BASE_URL = SITE_URL;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Pintora en Concepción | Marcela Pedrosa - Artista Visual Penquista",
+    absolute: "Pintora en Concepción — Óleo sobre Tela | Marcela Pedrosa",
   },
   description:
-    "Marcela Pedrosa, pintora profesional en Concepción, Chile. Especializada en óleo sobre tela, impresionismo figurativo. Taller de arte en Concepción, Región del Biobío. Obras originales disponibles.",
+    "Marcela Pedrosa, pintora en Concepción, Región del Biobío. Óleo sobre tela e impresionismo figurativo desde su taller. Consulta obras disponibles.",
   keywords: [
     "pintora concepción",
     "pintora penquista",

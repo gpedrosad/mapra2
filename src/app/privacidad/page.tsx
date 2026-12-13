@@ -7,7 +7,8 @@ const BASE_URL = SITE_URL;
 
 export const metadata: Metadata = {
   title: "Política de Privacidad",
-  description: "Cómo recopilamos, utilizamos y protegemos su información en marcelapedrosa.com.",
+  description:
+    "Política de privacidad de marcelapedrosa.com: conoce cómo recopilamos, utilizamos y protegemos tu información personal y el uso de cookies en este sitio.",
   alternates: {
     canonical: `${BASE_URL}/privacidad`,
   },

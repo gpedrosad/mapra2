@@ -12,7 +12,7 @@ export const metadata = {
     absolute: "Cerámica Gres | Marcela Pedrosa — Arte en Concepción",
   },
   description:
-    "Piezas en cerámica gres de alta temperatura. Marcela Pedrosa, artista en Concepción.",
+    "Piezas en cerámica gres de alta temperatura creadas por Marcela Pedrosa en Concepción, Chile. Explora los objetos escultóricos y consulta disponibilidad.",
   openGraph: {
     title: "Cerámica Gres | Marcela Pedrosa",
     description:

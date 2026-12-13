@@ -7,7 +7,8 @@ const BASE_URL = SITE_URL;
 
 export const metadata: Metadata = {
   title: "Tiempos de Entrega",
-  description: "Plazos de entrega de obras originales y cerámica gres.",
+  description:
+    "Plazos de entrega de obras originales y cerámica gres de Marcela Pedrosa: 48 horas en el Biobío y 3 a 5 días hábiles a otras regiones de Chile sin enmarcar.",
   alternates: {
     canonical: `${BASE_URL}/tiempos-de-entrega`,
   },

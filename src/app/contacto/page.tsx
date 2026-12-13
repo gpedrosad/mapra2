@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     absolute: "Contacto | Marcela Pedrosa — Pintura y Arte en Concepción",
   },
   description:
-    "Contacta a Marcela Pedrosa para consultar pinturas, encargos de arte o visitas al taller en Concepción, Chile.",
+    "Contacta a Marcela Pedrosa en Concepción por WhatsApp o correo para consultar pinturas originales al óleo, cerámica gres, encargos o visitas al taller.",
   alternates: {
     canonical: `${BASE_URL}/contacto`,
   },

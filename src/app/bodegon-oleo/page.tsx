@@ -29,7 +29,7 @@ const FAQS = [
 export const metadata: Metadata = {
   title: { absolute: "Bodegón al óleo y naturaleza muerta | Marcela Pedrosa" },
   description:
-    "Bodegón al óleo de Marcela Pedrosa: calabazas y zapallos sobre una mesa de madera y fondo ocre. Es la naturaleza muerta publicada en la galería; consulta disponibilidad.",
+    "Bodegón al óleo de Marcela Pedrosa: calabazas y zapallos sobre mesa de madera y fondo ocre. Naturaleza muerta publicada en galería; consulta disponibilidad.",
   keywords: [
     "bodegón al óleo",
     "naturaleza muerta al óleo",
