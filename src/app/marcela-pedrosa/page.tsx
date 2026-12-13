@@ -44,36 +44,25 @@ export const metadata: Metadata = {
   },
 };
 
-const personSchema = {
+const profilePageSchema = {
   "@context": "https://schema.org",
-  "@type": ["Person", "VisualArtist"],
-  name: "Marcela Pedrosa",
+  "@type": "ProfilePage",
+  name: "Marcela Pedrosa — Pintora y Artista Visual en Concepción",
   url: `${BASE_URL}/marcela-pedrosa`,
-  image: getAbsoluteSiteImageUrl("MarcelaPedrosa", BASE_URL),
-  jobTitle: "Pintora y artista visual",
-  nationality: "Chilena",
-  homeLocation: {
-    "@type": "Place",
-    name: "Concepción, Chile",
+  inLanguage: "es-CL",
+  mainEntity: {
+    "@id": `${BASE_URL}/#artist`,
   },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Concepción",
-    addressRegion: "Biobío",
-    addressCountry: "CL",
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    contentUrl: getAbsoluteSiteImageUrl("MarcelaPedrosa", BASE_URL),
+    url: `${BASE_URL}/marcela-pedrosa`,
+    caption: "Retrato de Marcela Pedrosa, pintora y artista visual en Concepción",
+    creditText: "Marcela Pedrosa",
+    creator: { "@id": `${BASE_URL}/#artist` },
+    copyrightNotice: "© Marcela Pedrosa",
+    acquireLicensePage: `${BASE_URL}/comprar-pintura-concepcion`,
   },
-  email: "contacto@marcelapedrosa.com",
-  telephone: "+56 9 5618 9912",
-  description:
-    "Pintora y artista visual de Concepción especializada en óleo sobre tela, impresionismo figurativo y cerámica artística.",
-  knowsAbout: [
-    "Pintura",
-    "Óleo sobre tela",
-    "Impresionismo figurativo",
-    "Arte en Concepción",
-    "Cerámica artística",
-  ],
-  mainEntityOfPage: `${BASE_URL}/marcela-pedrosa`,
 };
 
 export default async function MarcelaPedrosaPage() {
@@ -85,7 +74,7 @@ export default async function MarcelaPedrosaPage() {
     <main className="min-h-screen bg-[var(--background)]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
       />
 
       <section className="relative py-16 sm:py-20 lg:py-24">

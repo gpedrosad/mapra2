@@ -6,7 +6,7 @@ import MonthlyArtOfferCard from "./components/MonthlyArtOfferCard";
 import Footer from "./components/Footer";
 import ProductJsonLd from "./components/seo/ProductJsonLd";
 import { getManagedImageUrls } from "@/lib/managed-image-store";
-import { getSiteImageUrl } from "@/lib/cloudinary";
+import { getAbsoluteSiteImageUrl } from "@/lib/cloudinary";
 import {
   TITLE,
   INFO,
@@ -33,7 +33,8 @@ export default async function Home() {
   ]);
 
   const offerImage =
-    imageUrls["home.offer.image"]?.trim() || getSiteImageUrl("elefante");
+    imageUrls["home.offer.image"]?.trim() ||
+    getAbsoluteSiteImageUrl("elefante", BASE_URL);
   const offerPrice =
     typeof PRICE_SALE === "number" && PRICE_SALE < PRICE_LIST
       ? PRICE_SALE
@@ -42,13 +43,17 @@ export default async function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--background)]">
       <ProductJsonLd
-        name={TITLE}
-        description={INFO}
+        name={`${TITLE} — Pintura al óleo original de Marcela Pedrosa`}
+        description={`${INFO}. Pintura original al óleo sobre tela de Marcela Pedrosa en Concepción, Chile.`}
         imageUrl={offerImage}
         price={offerPrice}
         priceCurrency={CURRENCY}
         url={`${BASE_URL}/#ofertames`}
+        artworkUrl={`${BASE_URL}/pinturas/elefante`}
+        artMedium="Óleo sobre tela"
         availability="https://schema.org/InStock"
+        returnPolicyDays={10}
+        returnPolicyUrl={`${BASE_URL}/devoluciones`}
       />
 
       {/* Hero Section - Full bleed, sin padding superior para impacto visual */}

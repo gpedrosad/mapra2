@@ -1,6 +1,7 @@
 import { ArtGallery } from "../components/ArtCard";
 import type { Artwork } from "../components/ArtCard";
 import Footer from "../components/Footer";
+import ItemListJsonLd from "../components/seo/ItemListJsonLd";
 import { listGresArtworks } from "@/lib/managed-image-store";
 import { SITE_URL } from "@/lib/site";
 
@@ -29,6 +30,20 @@ export default async function EsculturasPage() {
 
   return (
     <main className="min-h-screen bg-[var(--background)]">
+      {items.length > 0 && (
+        <ItemListJsonLd
+          listName="Cerámica gres de Marcela Pedrosa en Concepción"
+          listUrl={`${BASE_URL}/esculturas`}
+          artform="Cerámica"
+          items={items.map((item) => ({
+            name: item.title?.trim() || `Pieza en gres ${item.id}`,
+            imageUrl: item.imageUrl,
+            url: `${BASE_URL}/esculturas`,
+            description: item.info,
+            artMedium: "Cerámica gres",
+          }))}
+        />
+      )}
       <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
         <header className="mb-8 sm:mb-10">
           <h1 className="text-3xl font-semibold tracking-tight text-[#0F3B2E] sm:text-4xl">

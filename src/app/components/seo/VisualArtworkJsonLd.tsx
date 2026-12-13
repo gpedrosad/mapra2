@@ -20,14 +20,28 @@ export default function VisualArtworkJsonLd({
   description?: string;
   related?: RelatedWork[];
 }) {
+  const artistId = `${SITE_URL}/#artist`;
+  const artworkUrl = `${SITE_URL}/pinturas/${artwork.slug}`;
+  const resolvedImageUrl = absoluteUrl(artwork.imageUrl);
+
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "VisualArtwork",
     name: artwork.name,
-    image: absoluteUrl(artwork.imageUrl),
-    url: `${SITE_URL}/pinturas/${artwork.slug}`,
+    image: {
+      "@type": "ImageObject",
+      contentUrl: resolvedImageUrl,
+      url: artworkUrl,
+      caption: artwork.alt || artwork.name,
+      creditText: ARTIST_NAME,
+      creator: { "@id": artistId },
+      copyrightNotice: `© ${ARTIST_NAME}`,
+      acquireLicensePage: `${SITE_URL}/comprar-pintura-concepcion`,
+    },
+    url: artworkUrl,
     artform: "Pintura",
     artist: {
+      "@id": artistId,
       "@type": "Person",
       name: ARTIST_NAME,
       url: `${SITE_URL}/marcela-pedrosa`,
@@ -39,6 +53,7 @@ export default function VisualArtworkJsonLd({
     if (/tela/i.test(artwork.medium)) schema.artworkSurface = "tela";
   }
   schema.creator = {
+    "@id": artistId,
     "@type": "Person",
     name: ARTIST_NAME,
     url: `${SITE_URL}/marcela-pedrosa`,
@@ -48,7 +63,7 @@ export default function VisualArtworkJsonLd({
   } else if (artwork.name || artwork.info) {
     schema.description = [artwork.name, artwork.info].filter(Boolean).join(". ");
   }
-  schema.mainEntityOfPage = `${SITE_URL}/pinturas/${artwork.slug}`;
+  schema.mainEntityOfPage = artworkUrl;
   if (related.length > 0) {
     schema.isRelatedTo = related.map((item) => ({
       "@type": "VisualArtwork",

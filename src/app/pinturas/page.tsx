@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { ArtGallery } from "../components/ArtCard";
-import type { Artwork } from "../components/ArtCard";
 import Footer from "../components/Footer";
 import ItemListJsonLd from "../components/seo/ItemListJsonLd";
+import { listCatalogArtworks } from "@/lib/artworks";
 import { listGalleryArtworks } from "@/lib/managed-image-store";
 import { getOgImageUrl } from "@/lib/cloudinary";
 import Link from "next/link";
-import { SITE_URL } from "@/lib/site";
+import { absoluteUrl, SITE_URL } from "@/lib/site";
 
 const BASE_URL = SITE_URL;
 
@@ -45,17 +45,22 @@ export const metadata: Metadata = {
 };
 
 export default async function PinturasPage() {
-  const items: Artwork[] = await listGalleryArtworks();
+  const [items, catalogWorks] = await Promise.all([
+    listGalleryArtworks(),
+    listCatalogArtworks(),
+  ]);
   return (
     <main className="min-h-screen bg-[var(--background)]">
       <ItemListJsonLd
         listName="Pinturas de Marcela Pedrosa"
         listUrl={`${BASE_URL}/pinturas`}
-        items={items.map((item) => ({
-          name: item.title?.trim() || `Obra ${item.id}`,
-          imageUrl: item.imageUrl,
-          url: `${BASE_URL}/pinturas`,
-          description: item.info,
+        artform="Pintura"
+        items={catalogWorks.map((work) => ({
+          name: work.name,
+          imageUrl: absoluteUrl(work.imageUrl),
+          url: `${BASE_URL}/pinturas/${work.slug}`,
+          description: work.info,
+          artMedium: work.medium || "óleo sobre tela",
         }))}
       />
 

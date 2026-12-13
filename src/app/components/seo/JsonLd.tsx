@@ -24,7 +24,7 @@ export interface PersonSchemaProps {
 }
 
 /**
- * Schema.org Person + VisualArtist para posicionar pintura/arte local.
+ * Schema.org @graph unificado: VisualArtist (#artist), LocalBusiness/ArtGallery (#studio) y WebSite (#website).
  */
 export default function JsonLd({
   name,
@@ -41,14 +41,44 @@ export default function JsonLd({
   areaServed,
   address,
 }: PersonSchemaProps) {
-  const schema: Record<string, unknown> = {
-    "@context": "https://schema.org",
+  const baseUrl = url.replace(/\/+$/, "");
+  const artistId = `${baseUrl}/#artist`;
+  const studioId = `${baseUrl}/#studio`;
+  const websiteId = `${baseUrl}/#website`;
+
+  const imageObject = image
+    ? {
+        "@type": "ImageObject",
+        contentUrl: image,
+        url: image,
+        creditText: name,
+        creator: { "@id": artistId },
+        copyrightNotice: `© ${name}`,
+        acquireLicensePage: `${baseUrl}/comprar-pintura-concepcion`,
+      }
+    : undefined;
+
+  const postalAddress = address
+    ? {
+        "@type": "PostalAddress",
+        ...address,
+      }
+    : undefined;
+
+  const countryName = nationality === "Chilena" ? "Chile" : nationality;
+
+  const artistNode: Record<string, unknown> = {
     "@type": ["Person", "VisualArtist"],
+    "@id": artistId,
     name,
     jobTitle,
-    nationality,
+    nationality: {
+      "@type": "Country",
+      name: countryName,
+    },
     homeLocation,
-    url,
+    url: baseUrl,
+    worksFor: { "@id": studioId },
     knowsAbout:
       knowsAbout.length > 0
         ? knowsAbout
@@ -62,18 +92,42 @@ export default function JsonLd({
           ],
   };
 
-  if (image) schema.image = image;
-  if (sameAs.length > 0) schema.sameAs = sameAs;
-  if (email) schema.email = email;
-  if (telephone) schema.telephone = telephone;
-  if (description) schema.description = description;
-  if (areaServed) schema.areaServed = areaServed;
-  if (address) {
-    schema.address = {
-      "@type": "PostalAddress",
-      ...address,
-    };
-  }
+  if (imageObject) artistNode.image = imageObject;
+  if (sameAs.length > 0) artistNode.sameAs = sameAs;
+  if (email) artistNode.email = email;
+  if (telephone) artistNode.telephone = telephone;
+  if (description) artistNode.description = description;
+  if (postalAddress) artistNode.address = postalAddress;
+
+  const studioNode: Record<string, unknown> = {
+    "@type": ["LocalBusiness", "ArtGallery"],
+    "@id": studioId,
+    name: `Taller de Arte ${name}`,
+    url: baseUrl,
+    founder: { "@id": artistId },
+  };
+
+  if (imageObject) studioNode.image = imageObject;
+  if (description) studioNode.description = description;
+  if (email) studioNode.email = email;
+  if (telephone) studioNode.telephone = telephone;
+  if (postalAddress) studioNode.address = postalAddress;
+  if (areaServed) studioNode.areaServed = areaServed;
+  if (sameAs.length > 0) studioNode.sameAs = sameAs;
+
+  const websiteNode: Record<string, unknown> = {
+    "@type": "WebSite",
+    "@id": websiteId,
+    url: baseUrl,
+    name: `${name} — Pintura y Arte`,
+    inLanguage: "es-CL",
+    publisher: { "@id": artistId },
+  };
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [artistNode, studioNode, websiteNode],
+  };
 
   return (
     <script

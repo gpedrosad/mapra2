@@ -10,6 +10,7 @@ import Breadcrumbs from "../components/seo/Breadcrumbs";
 import CatalogFichaLinks, {
   DescriptiveFichaLinks,
 } from "../components/seo/CatalogFichaLinks";
+import { FaqJsonLd } from "../components/seo/GuideParts";
 import SiteHub from "../components/seo/SiteHub";
 
 
@@ -37,60 +38,41 @@ export const metadata: Metadata = pageMetadata({
   ],
 });
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "¿Quiénes son las pintoras chilenas más importantes de la historia?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "En los perfiles de este sitio: Celia Castro y las hermanas Mira en el siglo XIX; Henriette Petit, Matilde Pérez, Gracia Barrios (Premio Nacional de Artes Plásticas 2011), Roser Bru (Premio Nacional de Artes Plásticas 2015) y Carmen Aldunate en el siglo XX.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Qué pintoras chilenas contemporáneas están activas hoy?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "De quien pinta hoy, este sitio documenta a Marcela Pedrosa en Concepción, con óleo sobre tela e impresionismo figurativo. Carmen Aldunate falleció en 2026: queda entre las famosas, no entre las actuales.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Dónde comprar pinturas de pintoras chilenas?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Directamente en talleres, galerías y sitios web de las artistas. Marcela Pedrosa vende sus obras desde Concepción con envío a todo Chile. La compra por consulta está en comprar arte en Chile.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Qué técnicas utilizan las pintoras chilenas?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Principalmente óleo sobre tela, acrílico, acuarela, grabado y técnicas mixtas. El óleo sobre tela sigue siendo la técnica reina de la pintura chilena.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Quiénes son artistas chilenas mujeres pintoras?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "En esta página, artistas chilenas mujeres pintoras son Celia Castro, Aurora Mira, Magdalena Mira, Henriette Petit, Matilde Pérez, Gracia Barrios, Roser Bru, Carmen Aldunate y Marcela Pedrosa, que pinta en Concepción. Cada nombre enlaza a su perfil.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Dónde ver pintoras chilenas famosas y actuales?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Las famosas con perfil son Castro, las hermanas Mira, Petit, Pérez, Barrios, Bru y Aldunate. De las actuales, el sitio presenta a Marcela Pedrosa en Concepción. Los perfiles con fuente están en artistas chilenas.",
-      },
-    },
-  ],
-};
+const PINTORAS_FAQS: Array<{
+  q: string;
+  a: string;
+  linkText?: string;
+  linkHref?: string;
+}> = [
+  {
+    q: "¿Quiénes son las pintoras chilenas más importantes de la historia?",
+    a: "En los perfiles de este sitio: Celia Castro y las hermanas Mira en el siglo XIX; Henriette Petit, Matilde Pérez, Gracia Barrios (Premio Nacional de Artes Plásticas 2011), Roser Bru (Premio Nacional de Artes Plásticas 2015) y Carmen Aldunate en el siglo XX.",
+  },
+  {
+    q: "¿Qué pintoras chilenas contemporáneas están activas hoy?",
+    a: "De quien pinta hoy, este sitio documenta a Marcela Pedrosa en Concepción, con óleo sobre tela e impresionismo figurativo. Carmen Aldunate falleció en 2026: queda entre las famosas, no entre las actuales.",
+  },
+  {
+    q: "¿Dónde comprar pinturas de pintoras chilenas?",
+    a: "Directamente en talleres, galerías y sitios web de las artistas. Marcela Pedrosa vende sus obras desde Concepción con envío a todo Chile. La compra por consulta está en comprar arte en Chile.",
+    linkText: "comprar arte en Chile",
+    linkHref: "/comprar-arte-chile",
+  },
+  {
+    q: "¿Qué técnicas utilizan las pintoras chilenas?",
+    a: "Principalmente óleo sobre tela, acrílico, acuarela, grabado y técnicas mixtas. El óleo sobre tela sigue siendo la técnica reina de la pintura chilena.",
+  },
+  {
+    q: "¿Quiénes son artistas chilenas mujeres pintoras?",
+    a: "En esta página, artistas chilenas mujeres pintoras son Celia Castro, Aurora Mira, Magdalena Mira, Henriette Petit, Matilde Pérez, Gracia Barrios, Roser Bru, Carmen Aldunate y Marcela Pedrosa, que pinta en Concepción. Cada nombre enlaza a su perfil.",
+  },
+  {
+    q: "¿Dónde ver pintoras chilenas famosas y actuales?",
+    a: "Las famosas con perfil son Castro, las hermanas Mira, Petit, Pérez, Barrios, Bru y Aldunate. De las actuales, el sitio presenta a Marcela Pedrosa en Concepción. Los perfiles con fuente están en artistas chilenas.",
+    linkText: "artistas chilenas",
+    linkHref: "/artistas-chilenas",
+  },
+];
 
 export default async function PintorasChilenasPage() {
   const heroImageUrl =
@@ -99,10 +81,7 @@ export default async function PintorasChilenasPage() {
 
   return (
     <main className="min-h-screen bg-[var(--background)]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <FaqJsonLd faqs={PINTORAS_FAQS} />
 
       {/* Hero Section */}
       <section className="relative py-16 sm:py-20 lg:py-24">
@@ -578,83 +557,28 @@ export default async function PintorasChilenasPage() {
             </h3>
 
             <div className="space-y-4 my-8">
-              <div className="bg-white border border-line rounded-xl p-6">
-                <h4 className="font-semibold text-ink mb-2">
-                  ¿Quiénes son las pintoras chilenas más importantes de la historia?
-                </h4>
-                <p className="text-ink-body text-sm">
-                  En los perfiles de este sitio: Celia Castro y las hermanas Mira
-                  en el siglo XIX; Henriette Petit, Matilde Pérez, Gracia
-                  Barrios (Premio Nacional de Artes Plásticas 2011), Roser Bru
-                  (Premio Nacional de Artes Plásticas 2015) y Carmen Aldunate en
-                  el siglo XX.
-                </p>
-              </div>
-
-              <div className="bg-white border border-line rounded-xl p-6">
-                <h4 className="font-semibold text-ink mb-2">
-                  ¿Qué pintoras chilenas contemporáneas están activas hoy?
-                </h4>
-                <p className="text-ink-body text-sm">
-                  De quien pinta hoy, este sitio documenta a Marcela Pedrosa en
-                  Concepción, con óleo sobre tela e impresionismo figurativo.
-                  Carmen Aldunate falleció en 2026: queda entre las famosas, no
-                  entre las actuales.
-                </p>
-              </div>
-
-              <div className="bg-white border border-line rounded-xl p-6">
-                <h4 className="font-semibold text-ink mb-2">
-                  ¿Dónde comprar pinturas de pintoras chilenas?
-                </h4>
-                <p className="text-ink-body text-sm">
-                  Directamente en talleres, galerías y sitios web de las
-                  artistas. Marcela Pedrosa vende sus obras desde Concepción
-                  con envío a todo Chile. La compra por consulta está en{" "}
-                  <Link href="/comprar-arte-chile" className="text-brand underline">
-                    comprar arte en Chile
-                  </Link>
-                  .
-                </p>
-              </div>
-
-              <div className="bg-white border border-line rounded-xl p-6">
-                <h4 className="font-semibold text-ink mb-2">
-                  ¿Qué técnicas utilizan las pintoras chilenas?
-                </h4>
-                <p className="text-ink-body text-sm">
-                  Principalmente óleo sobre tela, acrílico, acuarela, grabado y
-                  técnicas mixtas. El óleo sobre tela sigue siendo la técnica
-                  reina de la pintura chilena.
-                </p>
-              </div>
-              <div className="bg-white border border-line rounded-xl p-6">
-                <h4 className="font-semibold text-ink mb-2">
-                  ¿Quiénes son artistas chilenas mujeres pintoras?
-                </h4>
-                <p className="text-ink-body text-sm">
-                  En esta página, artistas chilenas mujeres pintoras son Celia
-                  Castro, Aurora Mira, Magdalena Mira, Henriette Petit, Matilde
-                  Pérez, Gracia Barrios, Roser Bru, Carmen Aldunate y Marcela
-                  Pedrosa, que pinta en Concepción. Cada nombre enlaza a su
-                  perfil.
-                </p>
-              </div>
-              <div className="bg-white border border-line rounded-xl p-6">
-                <h4 className="font-semibold text-ink mb-2">
-                  ¿Dónde ver pintoras chilenas famosas y actuales?
-                </h4>
-                <p className="text-ink-body text-sm">
-                  Las famosas con perfil son Castro, las hermanas Mira, Petit,
-                  Pérez, Barrios, Bru y Aldunate. De las actuales, el sitio
-                  presenta a Marcela Pedrosa en Concepción. Los perfiles con
-                  fuente están en{" "}
-                  <Link href="/artistas-chilenas" className="text-brand underline">
-                    artistas chilenas
-                  </Link>
-                  .
-                </p>
-              </div>
+              {PINTORAS_FAQS.map((faq) => {
+                const idx =
+                  faq.linkText && faq.linkHref ? faq.a.indexOf(faq.linkText) : -1;
+                return (
+                  <div key={faq.q} className="bg-white border border-line rounded-xl p-6">
+                    <h4 className="font-semibold text-ink mb-2">{faq.q}</h4>
+                    <p className="text-ink-body text-sm">
+                      {idx !== -1 && faq.linkText && faq.linkHref ? (
+                        <>
+                          {faq.a.slice(0, idx)}
+                          <Link href={faq.linkHref} className="text-brand underline">
+                            {faq.linkText}
+                          </Link>
+                          {faq.a.slice(idx + faq.linkText.length)}
+                        </>
+                      ) : (
+                        faq.a
+                      )}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </article>
 
