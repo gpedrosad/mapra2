@@ -95,6 +95,7 @@ export default async function MarcelaPedrosaPage() {
               fill
               className="object-cover"
               priority
+              sizes="(max-width: 448px) 100vw, 448px"
             />
           </div>
         </div>

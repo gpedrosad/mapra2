@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLanguage } from "./LanguageContext";
 import { getSiteImageUrl } from "@/lib/cloudinary";
@@ -10,6 +11,8 @@ export type Artwork = {
   imageUrl: string;
   info: string; // ej: "110x110 óleo sobre tela"
   title?: string;
+  width?: number;
+  height?: number;
 };
 
 type GalleryProps = {
@@ -58,23 +61,10 @@ function translateInfo(info: string, t: (k: string) => string): string {
 export function ArtGallery({
   items,
   className = "",
-  lastOnWideId = "c3",
 }: GalleryProps) {
-  const [isWide, setIsWide] = useState(false); // >= 2xl (1536px)
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const { t } = useLanguage();
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1536px)");
-    const update = () => setIsWide(mq.matches);
-    update();
-    if (mq.addEventListener) mq.addEventListener("change", update);
-    else mq.addListener(update);
-    return () => {
-      if (mq.removeEventListener) mq.removeEventListener("change", update);
-      else mq.removeListener(update);
-    };
-  }, []);
+  const displayItems = items;
 
   // Cerrar lightbox con ESC + bloquear scroll al abrir
   useEffect(() => {
@@ -105,17 +95,6 @@ export function ArtGallery({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeIndex]);
 
-  const displayItems = useMemo(() => {
-    if (!isWide || !lastOnWideId) return items;
-    const arr = [...items];
-    const idx = arr.findIndex((i) => i.id === lastOnWideId);
-    if (idx > -1) {
-      const [picked] = arr.splice(idx, 1);
-      arr.push(picked); // manda al final solo en 2xl+
-    }
-    return arr;
-  }, [items, isWide, lastOnWideId]);
-
   const activeItem = activeIndex === null ? null : displayItems[activeIndex];
   const activeAlt =
     activeItem?.title?.trim() ||
@@ -140,13 +119,26 @@ export function ArtGallery({
               className="relative block w-full bg-transparent text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#960018]/50"
               aria-label={t("gal_alt")}
             >
-              <img
-                src={item.imageUrl}
-                alt={item.title?.trim() || t("gal_alt")}
-                className="block w-full h-auto cursor-zoom-in"
-                loading="lazy"
-                decoding="async"
-              />
+              {item.width && item.height ? (
+                <Image
+                  src={item.imageUrl}
+                  alt={item.title?.trim() || t("gal_alt")}
+                  width={item.width}
+                  height={item.height}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1536px) 50vw, 33vw"
+                  priority={idx < 2}
+                  className="block w-full h-auto cursor-zoom-in"
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={item.imageUrl}
+                  alt={item.title?.trim() || t("gal_alt")}
+                  className="block w-full h-auto cursor-zoom-in"
+                  loading={idx < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+              )}
             </button>
 
             <div className="p-4">

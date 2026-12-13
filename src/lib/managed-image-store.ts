@@ -1,7 +1,11 @@
 import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
-import { buildCloudinaryImageUrl, resolveManagedImageUrl } from "./cloudinary";
+import {
+  buildCloudinaryImageUrl,
+  getImagePixels,
+  resolveManagedImageUrl,
+} from "./cloudinary";
 import {
   getManagedImageSectionDefinition,
   MANAGED_IMAGE_SECTIONS,
@@ -491,12 +495,17 @@ export async function listGalleryArtworks() {
     .map(hydrateGalleryExtra);
 
   return [...fixedGallery, ...extraGallery]
-    .map((section) => ({
-      id: section.id.replace("gallery.", ""),
-      imageUrl: buildCloudinaryImageUrl(section.publicId),
-      info: section.info || "óleo sobre tela",
-      title: section.alt,
-    }))
+    .map((section) => {
+      const pixels = getImagePixels(section.publicId);
+      return {
+        id: section.id.replace("gallery.", ""),
+        imageUrl: buildCloudinaryImageUrl(section.publicId),
+        info: section.info || "óleo sobre tela",
+        title: section.alt,
+        width: pixels?.width,
+        height: pixels?.height,
+      };
+    })
     .filter((item) => item.imageUrl.trim() !== "");
 }
 
@@ -534,12 +543,17 @@ export async function listGresArtworks() {
     .map(hydrateGresExtra);
 
   return [...fixedGres, ...extraGres]
-    .map((section) => ({
-      id: section.id.replace("gres.", ""),
-      imageUrl: buildCloudinaryImageUrl(section.publicId),
-      info: section.info || "cerámica gres",
-      title: section.alt,
-    }))
+    .map((section) => {
+      const pixels = getImagePixels(section.publicId);
+      return {
+        id: section.id.replace("gres.", ""),
+        imageUrl: buildCloudinaryImageUrl(section.publicId),
+        info: section.info || "cerámica gres",
+        title: section.alt,
+        width: pixels?.width,
+        height: pixels?.height,
+      };
+    })
     .filter((item) => item.imageUrl.trim() !== "");
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import WhatsAppButton from "./WhatsAppButton";
 import { getSiteImageUrl } from "@/lib/cloudinary";
@@ -62,12 +63,13 @@ export default function MonthlyArtOfferCard({
       >
         <div className="lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center">
           <div className="relative lg:col-span-7 flex items-center justify-center">
-            <img
+            <Image
               src={resolvedImageUrl}
               alt={`Obra ${TITLE}`}
+              width={3084}
+              height={4160}
               className="w-full h-auto max-h-[520px] object-contain transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-              loading="eager"
-              decoding="async"
+              loading="lazy"
               sizes="(max-width: 1024px) 100vw, 700px"
             />
           </div>
