@@ -10,10 +10,11 @@ import {
   GuideBreadcrumb,
   RelatedGuides,
 } from "../components/seo/GuideParts";
-import { getOgImageUrl } from "@/lib/cloudinary";
+import { pageMetadata } from "@/lib/metadata";
 import { listCatalogPaintings, paintingItemUrl, type SeoTheme } from "@/lib/seo-artworks";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+const BASE_URL = SITE_URL;
 
 const GROUPS: Array<{ theme: SeoTheme; title: string; href: string }> = [
   { theme: "retrato", title: "Retratos", href: "/retratos-al-oleo" },
@@ -39,12 +40,13 @@ const FAQS = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Comprar arte original en Chile | Marcela Pedrosa",
-  },
+export const metadata: Metadata = pageMetadata({
+  title: "Comprar arte original en Chile | Marcela Pedrosa",
   description:
     "Comprar arte original en Chile, por motivo: retrato, figura, bosque, ciudad. Sin precio en la ficha. Consulta por WhatsApp.",
+  path: "/comprar-arte-chile",
+  ogImageKey: "bosque",
+  imageAlt: "Óleo de un bosque con troncos verticales y luz entre los árboles, de Marcela Pedrosa",
   keywords: [
     "comprar arte chile",
     "comprar pintura original chile",
@@ -53,23 +55,7 @@ export const metadata: Metadata = {
     "arte chileno comprar",
     "marcela pedrosa obras",
   ],
-  alternates: { canonical: `${BASE_URL}/comprar-arte-chile` },
-  openGraph: {
-    title: "Comprar arte original en Chile | Marcela Pedrosa",
-    description:
-      "Obras originales al óleo. La disponibilidad y el precio se consultan por WhatsApp o correo.",
-    url: `${BASE_URL}/comprar-arte-chile`,
-    type: "website",
-    images: [
-      {
-        url: getOgImageUrl("bosque", BASE_URL),
-        width: 1200,
-        height: 630,
-        alt: "Óleo de un bosque con troncos verticales y luz entre los árboles, de Marcela Pedrosa",
-      },
-    ],
-  },
-};
+});
 
 export default async function ComprarArteChilePage() {
   const works = await listCatalogPaintings();

@@ -9,10 +9,11 @@ import {
   GuideBreadcrumb,
   RelatedGuides,
 } from "../components/seo/GuideParts";
-import { getOgImageUrl } from "@/lib/cloudinary";
+import { pageMetadata } from "@/lib/metadata";
 import { listPaintingsByTheme, paintingItemUrl } from "@/lib/seo-artworks";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+const BASE_URL = SITE_URL;
 
 const FAQS = [
   {
@@ -25,10 +26,13 @@ const FAQS = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: { absolute: "Pintura de ciudad al óleo | Marcela Pedrosa" },
+export const metadata: Metadata = pageMetadata({
+  title: "Pintura de ciudad al óleo | Marcela Pedrosa",
   description:
     "Pintura de ciudad al óleo de Marcela Pedrosa: casas de colores, cordillera y tren, y un par de vistas de día y de noche. Consulta disponibilidad.",
+  path: "/pintura-de-ciudad",
+  ogImageKey: "c12",
+  imageAlt: "Óleo de una ciudad de casas de colores, con cordillera, tren y árboles en flor, de Marcela Pedrosa",
   keywords: [
     "pintura de ciudad",
     "casas de colores óleo",
@@ -36,22 +40,7 @@ export const metadata: Metadata = {
     "cuadro de ciudad",
     "marcela pedrosa ciudad",
   ],
-  alternates: { canonical: `${BASE_URL}/pintura-de-ciudad` },
-  openGraph: {
-    title: "Pintura de ciudad al óleo | Marcela Pedrosa",
-    description: "Dos óleos de casas y ciudad publicados en la galería.",
-    url: `${BASE_URL}/pintura-de-ciudad`,
-    type: "website",
-    images: [
-      {
-        url: getOgImageUrl("c12", BASE_URL),
-        width: 1200,
-        height: 630,
-        alt: "Óleo de una ciudad de casas de colores, con cordillera, tren y árboles en flor, de Marcela Pedrosa",
-      },
-    ],
-  },
-};
+});
 
 export default async function PinturaDeCiudadPage() {
   const works = await listPaintingsByTheme("ciudad");

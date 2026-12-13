@@ -1,7 +1,11 @@
 import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
-import { revalidatePath, unstable_noStore as noStore } from "next/cache";
-import { buildCloudinaryImageUrl, resolveManagedImageUrl } from "./cloudinary";
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
+import {
+  buildCloudinaryImageUrl,
+  getImagePixels,
+  resolveManagedImageUrl,
+} from "./cloudinary";
 import {
   getManagedImageSectionDefinition,
   MANAGED_IMAGE_SECTIONS,
@@ -40,19 +44,18 @@ export type ManagedImageSection = ManagedImageSectionDefinition & {
   publishedToGallery?: boolean;
 };
 
-/** Respuesta al panel admin: sin identificadores de Cloudinary ni texto alternativo editable. */
+/** Respuesta al panel admin: sin identificadores internos de Cloudinary, con `alt` editable para SEO. */
 export type ManagedImageSectionAdminJson = Omit<
   ManagedImageSection,
-  "publicId" | "defaultPublicId" | "alt"
+  "publicId" | "defaultPublicId"
 >;
 
 export function toManagedImageSectionAdminJson(
   section: ManagedImageSection
 ): ManagedImageSectionAdminJson {
-  const { publicId: _p, defaultPublicId: _d, alt: _a, ...rest } = section;
+  const { publicId: _p, defaultPublicId: _d, ...rest } = section;
   void _p;
   void _d;
-  void _a;
   return rest;
 }
 
@@ -61,6 +64,8 @@ const DATA_FILE = path.join(DATA_DIR, "managed-images.json");
 
 /** JSON de estado junto a las imágenes en Cloudinary (`raw`). */
 const MANAGED_JSON_PUBLIC_ID = "mapra/managed/site-images-data";
+const MANAGED_IMAGES_TAG = "managed-images";
+const MANAGED_IMAGES_REVALIDATE_SECONDS = 3600;
 
 function shouldPersistManagedImagesInCloudinary(): boolean {
   if (
@@ -81,12 +86,30 @@ function shouldPersistManagedImagesInCloudinary(): boolean {
   );
 }
 
-async function readDataFromCloudinary(): Promise<ManagedImageData | null> {
+async function readDataFromCloudinary(
+  preferCdn = false
+): Promise<ManagedImageData | null> {
   const cloud_name =
     process.env.CLOUDINARY_CLOUD_NAME || process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
   const api_key = process.env.CLOUDINARY_API_KEY;
   const api_secret = process.env.CLOUDINARY_API_SECRET;
-  if (!cloud_name || !api_key || !api_secret) {
+  if (!cloud_name) {
+    return null;
+  }
+
+  if (preferCdn) {
+    try {
+      const cdnUrl = `https://res.cloudinary.com/${cloud_name}/raw/upload/${MANAGED_JSON_PUBLIC_ID}`;
+      const res = await fetch(cdnUrl);
+      if (res.ok) {
+        return normalizeData(JSON.parse(await res.text()));
+      }
+    } catch {
+      // Fall back to Admin API below if CDN raw fetch fails.
+    }
+  }
+
+  if (!api_key || !api_secret) {
     return null;
   }
 
@@ -101,7 +124,7 @@ async function readDataFromCloudinary(): Promise<ManagedImageData | null> {
     if (typeof url !== "string" || !url) {
       return null;
     }
-    const res = await fetch(url, { cache: "no-store" });
+    const res = await fetch(url, preferCdn ? undefined : { cache: "no-store" });
     if (!res.ok) {
       return null;
     }
@@ -248,9 +271,9 @@ function normalizeData(raw: unknown): ManagedImageData {
   };
 }
 
-async function readData(): Promise<ManagedImageData> {
+async function readData(preferCdn = false): Promise<ManagedImageData> {
   if (shouldPersistManagedImagesInCloudinary()) {
-    const fromCloud = await readDataFromCloudinary();
+    const fromCloud = await readDataFromCloudinary(preferCdn);
     if (fromCloud) {
       return fromCloud;
     }
@@ -259,6 +282,15 @@ async function readData(): Promise<ManagedImageData> {
 
   return readDataFromFile();
 }
+
+const readDataCached = unstable_cache(
+  async () => readData(true),
+  ["managed-images-data"],
+  {
+    tags: [MANAGED_IMAGES_TAG],
+    revalidate: MANAGED_IMAGES_REVALIDATE_SECONDS,
+  }
+);
 
 async function writeData(data: ManagedImageData) {
   if (shouldPersistManagedImagesInCloudinary()) {
@@ -360,6 +392,7 @@ function getFixedGresDefinitions() {
 }
 
 function revalidateManagedPaths(paths: string[]) {
+  revalidateTag(MANAGED_IMAGES_TAG);
   for (const pagePath of paths) {
     revalidatePath(pagePath);
   }
@@ -380,7 +413,9 @@ export async function listManagedImageSections(options?: { includeHidden?: boole
 
 export async function listAdminManagedImageSections() {
   const data = await readData();
-  const fixedSections = await listManagedImageSections();
+  const fixedSections = MANAGED_IMAGE_SECTIONS.map((definition) =>
+    hydrateSectionForAdmin(definition, data)
+  ).filter((section) => !section.hiddenInAdmin);
   const galleryExtras = data.galleryExtras.map(hydrateGalleryExtra);
   const gresExtras = data.gresExtras.map(hydrateGresExtra);
 
@@ -388,8 +423,7 @@ export async function listAdminManagedImageSections() {
 }
 
 export async function getManagedImageSection(id: string) {
-  noStore();
-  const data = await readData();
+  const data = await readDataCached();
   const definition = getManagedImageSectionDefinition(id);
 
   if (definition) {
@@ -429,9 +463,18 @@ export async function getManagedImageUrls(
   ids: string[],
   transformation = "f_auto,q_auto"
 ) {
-  noStore();
-  const sections = await listAdminManagedImageSections();
-  const sectionMap = new Map(sections.map((section) => [section.id, section]));
+  const data = await readDataCached();
+  const fixedSections = MANAGED_IMAGE_SECTIONS.map((definition) =>
+    hydrateSectionForAdmin(definition, data)
+  );
+  const galleryExtras = data.galleryExtras.map(hydrateGalleryExtra);
+  const gresExtras = data.gresExtras.map(hydrateGresExtra);
+  const sectionMap = new Map(
+    [...fixedSections, ...galleryExtras, ...gresExtras].map((section) => [
+      section.id,
+      section,
+    ])
+  );
 
   return Object.fromEntries(
     ids.map((id) => [
@@ -442,8 +485,7 @@ export async function getManagedImageUrls(
 }
 
 export async function listGalleryArtworks() {
-  noStore();
-  const data = await readData();
+  const data = await readDataCached();
   const fixedGallery = getFixedGalleryDefinitions()
     .filter((definition) => Boolean(data.sections[definition.id]?.publicId?.trim()))
     .map((definition) => hydrateSection(definition, data.sections[definition.id]));
@@ -452,12 +494,17 @@ export async function listGalleryArtworks() {
     .map(hydrateGalleryExtra);
 
   return [...fixedGallery, ...extraGallery]
-    .map((section) => ({
-      id: section.id.replace("gallery.", ""),
-      imageUrl: buildCloudinaryImageUrl(section.publicId),
-      info: section.info || "óleo sobre tela",
-      title: section.alt,
-    }))
+    .map((section) => {
+      const pixels = getImagePixels(section.publicId);
+      return {
+        id: section.id.replace("gallery.", ""),
+        imageUrl: buildCloudinaryImageUrl(section.publicId),
+        info: section.info || "óleo sobre tela",
+        title: section.alt,
+        width: pixels?.width,
+        height: pixels?.height,
+      };
+    })
     .filter((item) => item.imageUrl.trim() !== "");
 }
 
@@ -466,8 +513,7 @@ export async function listGalleryArtworks() {
  * `listGalleryArtworks`, que no cambia.
  */
 export async function listGalleryCatalogSources() {
-  noStore();
-  const data = await readData();
+  const data = await readDataCached();
   const fixedGallery = getFixedGalleryDefinitions()
     .filter((definition) => Boolean(data.sections[definition.id]?.publicId?.trim()))
     .map((definition) => hydrateSection(definition, data.sections[definition.id]));
@@ -487,8 +533,7 @@ export async function listGalleryCatalogSources() {
 }
 
 export async function listGresArtworks() {
-  noStore();
-  const data = await readData();
+  const data = await readDataCached();
   const fixedGres = getFixedGresDefinitions()
     .filter((definition) => Boolean(data.sections[definition.id]?.publicId?.trim()))
     .map((definition) => hydrateSection(definition, data.sections[definition.id]));
@@ -497,12 +542,17 @@ export async function listGresArtworks() {
     .map(hydrateGresExtra);
 
   return [...fixedGres, ...extraGres]
-    .map((section) => ({
-      id: section.id.replace("gres.", ""),
-      imageUrl: buildCloudinaryImageUrl(section.publicId),
-      info: section.info || "cerámica gres",
-      title: section.alt,
-    }))
+    .map((section) => {
+      const pixels = getImagePixels(section.publicId);
+      return {
+        id: section.id.replace("gres.", ""),
+        imageUrl: buildCloudinaryImageUrl(section.publicId),
+        info: section.info || "cerámica gres",
+        title: section.alt,
+        width: pixels?.width,
+        height: pixels?.height,
+      };
+    })
     .filter((item) => item.imageUrl.trim() !== "");
 }
 
@@ -586,6 +636,7 @@ export async function updateManagedImageSection(
 
 export async function createManagedGalleryExtra(values: {
   publicId: string;
+  alt?: string;
   info?: string;
 }) {
   const publicId = values.publicId.trim();
@@ -600,7 +651,9 @@ export async function createManagedGalleryExtra(values: {
     id: `gallery.extra.${Date.now()}`,
     label: `Pintura extra ${nextIndex}`,
     publicId,
-    alt: `Pintura extra ${nextIndex} de Marcela Pedrosa`,
+    alt:
+      values.alt?.trim() ||
+      `Pintura al óleo original N° ${nextIndex} de Marcela Pedrosa`,
     info: values.info?.trim() || "óleo sobre tela",
   };
 
@@ -613,6 +666,7 @@ export async function createManagedGalleryExtra(values: {
 
 export async function createManagedGresExtra(values: {
   publicId: string;
+  alt?: string;
   info?: string;
 }) {
   const publicId = values.publicId.trim();
@@ -627,7 +681,9 @@ export async function createManagedGresExtra(values: {
     id: `gres.extra.${Date.now()}`,
     label: `Cerámica gres extra ${nextIndex}`,
     publicId,
-    alt: `Pieza en gres ${nextIndex} de Marcela Pedrosa`,
+    alt:
+      values.alt?.trim() ||
+      `Pieza de cerámica en gres N° ${nextIndex} de Marcela Pedrosa`,
     info: values.info?.trim() || "cerámica gres",
   };
 

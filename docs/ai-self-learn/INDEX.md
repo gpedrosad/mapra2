@@ -1,11 +1,11 @@
 # INDEX — hechos densos (leer primero)
 
-Actualizado: **2026-11-10**
+Actualizado: **2026-12-13**
 
 ## Identidad
 
 - Artista: **Marcela Pedrosa** — pintura / arte, Concepción (Biobío, CL)
-- Web canónica: `https://mpedrosa.studio` (sin www)
+- Web canónica: `https://mpedrosa.studio` (sin www). **No** usar `marcelapedrosa.com` como SITE_URL/canonical: el HTTPS de ese host falla. El correo `contacto@marcelapedrosa.com` sí es el de contacto.
 - Instagram: [mpedrosaartista](https://www.instagram.com/mpedrosaartista/) · `src/lib/site.ts` (`INSTAGRAM_URL`) · schema `sameAs` + hero/footer
 - Contacto schema: `contacto@marcelapedrosa.com` · `+56 9 5618 9912`
 - Brand tokens: `docs/BRAND.md` · cream `#fcfbe9` · brand `#960018`
@@ -87,6 +87,7 @@ Actualizado: **2026-11-10**
 - **CTR 2026-11-08 batch 2:** title+meta de `/guias/cuanto-cuesta-un-cuadro-original-en-chile`, `/cuadros` (no es menú), `/comprar-cuadros-al-oleo-chile`, `/guias/elegir-cuadro-para-el-comedor` y `/guias/como-encargar-una-pintura`. H1, home y menú intactos. Medir 2026-11-22.
 - **Corte 2026-11-10 (brief, dato hasta 2026-11-09):** 90d 22 clics · 829 imp · CTR 2,65 % · pos 9,1. 28d 16/613. 7d 5/361 vs prev7 5/199. Content gap vacío.
 - **Lote 2026-11-10:** title/H1/snippet de `/pinturas/laguna-cordillera-atardecer` (0/4 pos 1,0), `/guias/cuidar-y-colgar-pintura-al-oleo` (0/4 pos 1,8) y `/pinturas/retrato-con-mano` (0/3 pos 2,0). Enlaces no-menú. Sin página nueva. Medir 2026-11-24. Lista: [`docs/seo-lote-2026-11-10.md`](../seo-lote-2026-11-10.md).
+- **PR #41 (2026-12-13):** auditoría Neon. SITE_URL canónico sigue `https://mpedrosa.studio`. Home y páginas del menú (`/`, `/pinturas`, `/esculturas`, `/marcela-pedrosa`, `/pintora-concepcion`, `/prensa`, `/tiempos-de-entrega`, `/privacidad`, `/devoluciones`, `/contacto`) + nav/header/footer/layout/hero/ArtCard/Prensa/ContactForm/oferta del mes = idénticos a `main`. SEO técnico queda en páginas interiores, sitemap (imágenes), JSON-LD de no-menú, caché de imágenes y `llms.txt` con host canónico.
 - Gap #2: analytics (GA4/Clarity del dominio correcto)
 - Gap #3 (aprobación): diferenciar landings thin, FAQ/GEO, backlinks prensa/IG
 
@@ -105,3 +106,4 @@ Actualizado: **2026-11-10**
 - No confiar en Clarity MCP para este sitio (proyecto equivocado)
 - No reenviar `sitemap.ts` a GSC — solo `/sitemap.xml`
 - No cambiar copy de la clienta en tareas “solo técnicas”
+- No poner `https://marcelapedrosa.com` como SITE_URL, canonical, sitemap, metadataBase, JSON-LD, `llms.txt` o redirects (SSL de ese host no sirve; canónico = `mpedrosa.studio`)

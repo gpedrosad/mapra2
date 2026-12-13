@@ -517,7 +517,7 @@ export default async function OleoSobreTelaChilePage() {
                 <p className="text-sm text-ink-muted mt-1">El estilo de las obras al óleo</p>
               </Link>
               <Link
-                href="/contacto"
+                href="/encargos-pintura"
                 className="block p-4 rounded-lg border border-line hover:border-brand hover:bg-surface transition-colors"
               >
                 <span className="font-medium text-ink">Encargos →</span>

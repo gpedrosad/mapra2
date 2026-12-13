@@ -34,6 +34,7 @@ export async function PATCH(request: NextRequest) {
   const body = (await request.json()) as {
     sectionId?: string;
     publicId?: string;
+    alt?: string;
     info?: string;
   };
 
@@ -47,6 +48,7 @@ export async function PATCH(request: NextRequest) {
   try {
     const section = await updateManagedImageSection(body.sectionId, {
       publicId: body.publicId,
+      alt: body.alt,
       info: body.info,
     });
 

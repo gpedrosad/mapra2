@@ -9,10 +9,11 @@ import {
   GuideBreadcrumb,
   RelatedGuides,
 } from "../components/seo/GuideParts";
-import { getOgImageUrl } from "@/lib/cloudinary";
+import { pageMetadata } from "@/lib/metadata";
 import { listPaintingsByTheme, paintingItemUrl } from "@/lib/seo-artworks";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+const BASE_URL = SITE_URL;
 
 const FAQS = [
   {
@@ -25,10 +26,13 @@ const FAQS = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: { absolute: "Pintura de bosques al óleo | luz 158x122" },
+export const metadata: Metadata = pageMetadata({
+  title: "Pintura de bosques al óleo | luz 158x122",
   description:
     "Dos óleos de bosque: luz entre troncos (158x122) y troncos de colores, sin medida en esa ficha. Consulta por WhatsApp al +56 9 5618 9912.",
+  path: "/pintura-de-bosques",
+  ogImageKey: "bosque",
+  imageAlt: "Óleo de un bosque con troncos verticales y luz entre los árboles, de Marcela Pedrosa",
   keywords: [
     "pintura de bosques",
     "óleo de bosque chile",
@@ -36,23 +40,7 @@ export const metadata: Metadata = {
     "cuadro de bosque",
     "marcela pedrosa bosque",
   ],
-  alternates: { canonical: `${BASE_URL}/pintura-de-bosques` },
-  openGraph: {
-    title: "Pintura de bosques al óleo | luz 158x122",
-    description:
-      "Dos óleos de bosque: luz entre troncos (158x122) y troncos de colores, sin medida en esa ficha. Consulta por WhatsApp al +56 9 5618 9912.",
-    url: `${BASE_URL}/pintura-de-bosques`,
-    type: "website",
-    images: [
-      {
-        url: getOgImageUrl("bosque", BASE_URL),
-        width: 1200,
-        height: 630,
-        alt: "Óleo de un bosque con troncos verticales y luz entre los árboles, de Marcela Pedrosa",
-      },
-    ],
-  },
-};
+});
 
 export default async function PinturaDeBosquesPage() {
   const works = await listPaintingsByTheme("bosque");

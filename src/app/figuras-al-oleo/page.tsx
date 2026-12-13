@@ -9,10 +9,11 @@ import {
   GuideBreadcrumb,
   RelatedGuides,
 } from "../components/seo/GuideParts";
-import { getOgImageUrl } from "@/lib/cloudinary";
+import { pageMetadata } from "@/lib/metadata";
 import { listPaintingsByTheme, paintingItemUrl } from "@/lib/seo-artworks";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+const BASE_URL = SITE_URL;
 
 const FAQS = [
   {
@@ -25,10 +26,13 @@ const FAQS = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: { absolute: "Figuras al óleo | Marcela Pedrosa, Chile" },
+export const metadata: Metadata = pageMetadata({
+  title: "Figuras al óleo | Marcela Pedrosa, Chile",
   description:
     "Figuras al óleo de Marcela Pedrosa: un grupo de 110×110, una figura recostada, rostros superpuestos y manos. Obras publicadas. Consulta por WhatsApp.",
+  path: "/figuras-al-oleo",
+  ogImageKey: "gente",
+  imageAlt: "Óleo de un grupo de figuras de colores, sin rasgos en el rostro, de Marcela Pedrosa",
   keywords: [
     "figuras al óleo",
     "pintura figurativa chile",
@@ -36,22 +40,7 @@ export const metadata: Metadata = {
     "cuadros de personas",
     "marcela pedrosa figuras",
   ],
-  alternates: { canonical: `${BASE_URL}/figuras-al-oleo` },
-  openGraph: {
-    title: "Figuras al óleo | Marcela Pedrosa",
-    description: "Cuatro óleos donde la figura humana es el motivo.",
-    url: `${BASE_URL}/figuras-al-oleo`,
-    type: "website",
-    images: [
-      {
-        url: getOgImageUrl("gente", BASE_URL),
-        width: 1200,
-        height: 630,
-        alt: "Óleo de un grupo de figuras de colores, sin rasgos en el rostro, de Marcela Pedrosa",
-      },
-    ],
-  },
-};
+});
 
 export default async function FigurasAlOleoPage() {
   const works = await listPaintingsByTheme("figura");

@@ -9,10 +9,11 @@ import {
   GuideBreadcrumb,
   RelatedGuides,
 } from "../components/seo/GuideParts";
-import { getOgImageUrl } from "@/lib/cloudinary";
+import { pageMetadata } from "@/lib/metadata";
 import { listPaintingsByTheme, paintingItemUrl } from "@/lib/seo-artworks";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+const BASE_URL = SITE_URL;
 
 const FAQS = [
   {
@@ -25,10 +26,13 @@ const FAQS = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: { absolute: "Bodegón al óleo y naturaleza muerta | Marcela Pedrosa" },
+export const metadata: Metadata = pageMetadata({
+  title: "Bodegón al óleo y naturaleza muerta | Marcela Pedrosa",
   description:
-    "Bodegón al óleo de Marcela Pedrosa: calabazas y zapallos sobre una mesa de madera y fondo ocre. Es la naturaleza muerta publicada en la galería; consulta disponibilidad.",
+    "Bodegón al óleo de Marcela Pedrosa: calabazas y zapallos sobre mesa de madera y fondo ocre. Naturaleza muerta publicada en galería; consulta disponibilidad.",
+  path: "/bodegon-oleo",
+  ogImageKey: "c5",
+  imageAlt: "Bodegón al óleo con calabazas y zapallos sobre una mesa, de Marcela Pedrosa",
   keywords: [
     "bodegón al óleo",
     "naturaleza muerta al óleo",
@@ -36,22 +40,7 @@ export const metadata: Metadata = {
     "bodegón de calabazas",
     "marcela pedrosa bodegón",
   ],
-  alternates: { canonical: `${BASE_URL}/bodegon-oleo` },
-  openGraph: {
-    title: "Bodegón al óleo | Marcela Pedrosa",
-    description: "Calabazas y zapallos al óleo, la naturaleza muerta publicada.",
-    url: `${BASE_URL}/bodegon-oleo`,
-    type: "website",
-    images: [
-      {
-        url: getOgImageUrl("c5", BASE_URL),
-        width: 1200,
-        height: 630,
-        alt: "Bodegón al óleo con calabazas y zapallos sobre una mesa, de Marcela Pedrosa",
-      },
-    ],
-  },
-};
+});
 
 export default async function BodegonOleoPage() {
   const works = await listPaintingsByTheme("bodegon");

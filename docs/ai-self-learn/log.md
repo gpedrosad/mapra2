@@ -140,3 +140,8 @@ Formato: `YYYY-MM-DD | tema | hecho | acción/implicación`
 
 - GSC | Brief del lote (dato hasta 2026-11-09): 90d 22 clics / 829 impr / CTR 2,65 % / pos 9,1. 28d 16/613. 7d 5/361 vs prev7 5/199 | Content gap vacío. Sin propiedad GA4
 - SEO | Lote 2026-11-10: snippets de `/pinturas/laguna-cordillera-atardecer` (0/4 pos 1,0), `/guias/cuidar-y-colgar-pintura-al-oleo` (0/4 pos 1,8) y `/pinturas/retrato-con-mano` (0/3 pos 2,0). Enlaces no-menú desde la guía y `/retratos-al-oleo`. Sin página nueva. Home/menú y freeze Opus/11-09/11-07/11-04 intactos | Docs `docs/seo-lote-2026-11-10.md` y `docs/seo/ctr-tracking.md`. Medir 2026-11-24
+
+## 2026-12-13
+
+- SEO | PR #41 (auditoría Neon 12/12): el default `SITE_URL` no puede ser `https://marcelapedrosa.com` (HTTPS/SSL roto). Canónico = `https://mpedrosa.studio` (sin www). El correo `contacto@marcelapedrosa.com` no es URL canónica | `src/lib/site.ts` + `llms.txt` + sitemap/robots/metadataBase leen `SITE_URL`
+- SEO | Misma PR: home y páginas del `NAV_ITEMS` de `main` (Inicio, Pinturas, Cerámica Gres, La artista, Pintora Concepción, Prensa, Tiempos de entrega, Privacidad, Devolución, Contacto) más header/footer/layout/hero/ArtCard/Prensa/ContactForm/oferta del mes quedan idénticos a `main`. No añadir páginas SEO al menú | El lote técnico queda en interiores, sitemap con imágenes, JSON-LD de no-menú y caché `unstable_cache`

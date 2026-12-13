@@ -8,6 +8,7 @@ type ManagedImageSection = {
   id: string;
   group: string;
   label: string;
+  alt?: string;
   info?: string;
   previewUrl: string;
   isExtra?: boolean;
@@ -17,11 +18,13 @@ type ManagedImageSection = {
 type DraftState = Record<
   string,
   {
+    alt: string;
     info: string;
   }
 >;
 
 type GalleryDraft = {
+  alt: string;
   info: string;
 };
 
@@ -43,10 +46,12 @@ function groupSections(sections: ManagedImageSection[]) {
 }
 
 const EMPTY_GALLERY_DRAFT: GalleryDraft = {
+  alt: "",
   info: "óleo sobre tela",
 };
 
 const EMPTY_GRES_DRAFT: GalleryDraft = {
+  alt: "",
   info: "cerámica gres",
 };
 
@@ -68,6 +73,7 @@ export default function ImageAdminClient() {
         nextSections.map((section) => [
           section.id,
           {
+            alt: section.alt || "",
             info: section.info || "",
           },
         ])
@@ -80,6 +86,7 @@ export default function ImageAdminClient() {
     setDrafts((current) => ({
       ...current,
       [nextSection.id]: {
+        alt: nextSection.alt || "",
         info: nextSection.info || "",
       },
     }));
@@ -94,6 +101,7 @@ export default function ImageAdminClient() {
     setDrafts((current) => ({
       ...current,
       [nextSection.id]: {
+        alt: nextSection.alt || "",
         info: nextSection.info || "",
       },
     }));
@@ -162,19 +170,28 @@ export default function ImageAdminClient() {
     await loadSections(clave);
   }
 
-  function updateInfoDraft(sectionId: string, value: string) {
-    setDrafts((current) => ({
-      ...current,
-      [sectionId]: {
-        info: value,
-      },
-    }));
+  function updateDraftField(
+    sectionId: string,
+    field: "alt" | "info",
+    value: string
+  ) {
+    setDrafts((current) => {
+      const existing = current[sectionId] ?? { alt: "", info: "" };
+      return {
+        ...current,
+        [sectionId]: {
+          ...existing,
+          [field]: value,
+        },
+      };
+    });
   }
 
   async function saveSection(sectionId: string) {
     const sectionMeta = sections.find((s) => s.id === sectionId);
     const draft =
       drafts[sectionId] ?? {
+        alt: sectionMeta?.alt || "",
         info: sectionMeta?.info || "",
       };
     const isFixedCatalogSlot =
@@ -198,6 +215,7 @@ export default function ImageAdminClient() {
         },
         body: JSON.stringify({
           sectionId,
+          alt: draft.alt,
           info: draft.info,
         }),
       });
@@ -226,6 +244,7 @@ export default function ImageAdminClient() {
     file: File,
     options: {
       sectionId?: string;
+      alt?: string;
       info?: string;
       mode?: "gallery-extra" | "gres-extra";
     }
@@ -240,6 +259,9 @@ export default function ImageAdminClient() {
     try {
       const formData = new FormData();
       formData.append("file", file);
+      if (options.alt) {
+        formData.append("alt", options.alt);
+      }
       formData.append("info", options.info || "");
 
       if (options.sectionId) {
@@ -301,6 +323,7 @@ export default function ImageAdminClient() {
     const draft = drafts[sectionId];
     await uploadSectionFile(nextFile, {
       sectionId,
+      alt: draft?.alt,
       info: draft?.info,
     });
     event.target.value = "";
@@ -315,6 +338,7 @@ export default function ImageAdminClient() {
 
     await uploadSectionFile(nextFile, {
       mode: "gallery-extra",
+      alt: newGallery.alt,
       info: newGallery.info,
     });
     event.target.value = "";
@@ -329,6 +353,7 @@ export default function ImageAdminClient() {
 
     await uploadSectionFile(nextFile, {
       mode: "gres-extra",
+      alt: newGres.alt,
       info: newGres.info,
     });
     event.target.value = "";
@@ -505,6 +530,31 @@ export default function ImageAdminClient() {
                       : "Agregar cerámica gres nueva"}
                   </h3>
                   <label className="mt-4 block text-sm text-zinc-700">
+                    Título / texto alternativo (SEO)
+                    <input
+                      type="text"
+                      value={group === "Galería" ? newGallery.alt : newGres.alt}
+                      placeholder={
+                        group === "Galería"
+                          ? "Ej: Óleo de paisaje del Biobío por Marcela Pedrosa"
+                          : "Ej: Vasija en cerámica gres de Marcela Pedrosa"
+                      }
+                      onChange={(event) =>
+                        group === "Galería"
+                          ? setNewGallery((current) => ({
+                              ...current,
+                              alt: event.target.value,
+                            }))
+                          : setNewGres((current) => ({
+                              ...current,
+                              alt: event.target.value,
+                            }))
+                      }
+                      className="mt-1 w-full max-w-md rounded-2xl border border-zinc-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-zinc-500"
+                    />
+                  </label>
+
+                  <label className="mt-4 block text-sm text-zinc-700">
                     Texto bajo la imagen
                     <input
                       type="text"
@@ -552,6 +602,7 @@ export default function ImageAdminClient() {
               <div className="mt-6 grid gap-5 xl:grid-cols-2">
                 {gridItems.map((section) => {
                   const draft = drafts[section.id] || {
+                    alt: section.alt || "",
                     info: section.info || "",
                   };
                   const isSaving = savingId === section.id;
@@ -617,6 +668,29 @@ export default function ImageAdminClient() {
                             </div>
                           </div>
 
+                          <label className="text-sm text-zinc-700">
+                            Título / texto alternativo (SEO)
+                            <input
+                              type="text"
+                              value={draft.alt}
+                              disabled={isSaving}
+                              onChange={(event) =>
+                                updateDraftField(section.id, "alt", event.target.value)
+                              }
+                              onBlur={() => {
+                                const prev = section.alt || "";
+                                if (draft.alt === prev) {
+                                  return;
+                                }
+                                if (isFixedCatalogSlot && !section.publishedToGallery) {
+                                  return;
+                                }
+                                void saveSection(section.id);
+                              }}
+                              className="mt-1 w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-zinc-500 disabled:opacity-60"
+                            />
+                          </label>
+
                           {showInfoField && (
                             <label className="text-sm text-zinc-700">
                               Texto bajo la obra
@@ -625,7 +699,7 @@ export default function ImageAdminClient() {
                                 value={draft.info}
                                 disabled={isSaving}
                                 onChange={(event) =>
-                                  updateInfoDraft(section.id, event.target.value)
+                                  updateDraftField(section.id, "info", event.target.value)
                                 }
                                 onBlur={() => {
                                   const prev = section.info || "";

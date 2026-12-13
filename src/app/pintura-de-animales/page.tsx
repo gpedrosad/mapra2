@@ -9,10 +9,11 @@ import {
   GuideBreadcrumb,
   RelatedGuides,
 } from "../components/seo/GuideParts";
-import { getOgImageUrl } from "@/lib/cloudinary";
+import { pageMetadata } from "@/lib/metadata";
 import { listPaintingsByTheme, paintingItemUrl } from "@/lib/seo-artworks";
+import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+const BASE_URL = SITE_URL;
 
 const FAQS = [
   {
@@ -25,10 +26,13 @@ const FAQS = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: { absolute: "Pintura de animales al óleo | Marcela Pedrosa" },
+export const metadata: Metadata = pageMetadata({
+  title: "Pintura de animales al óleo | Marcela Pedrosa",
   description:
     "Pintura de animales al óleo de Marcela Pedrosa: elefante de 90×120, caballos y gato. Obras publicadas en la galería. Consulta por WhatsApp o correo.",
+  path: "/pintura-de-animales",
+  ogImageKey: "elefante",
+  imageAlt: "Óleo de un elefante de frente, en naranjos, azules y rojos, de Marcela Pedrosa",
   keywords: [
     "pintura de animales",
     "óleo de animales chile",
@@ -36,22 +40,7 @@ export const metadata: Metadata = {
     "pintura de caballos",
     "cuadro de gato óleo",
   ],
-  alternates: { canonical: `${BASE_URL}/pintura-de-animales` },
-  openGraph: {
-    title: "Pintura de animales al óleo | Marcela Pedrosa",
-    description: "Elefante, caballos y gato, en óleo sobre tela.",
-    url: `${BASE_URL}/pintura-de-animales`,
-    type: "website",
-    images: [
-      {
-        url: getOgImageUrl("elefante", BASE_URL),
-        width: 1200,
-        height: 630,
-        alt: "Óleo de un elefante de frente, en naranjos, azules y rojos, de Marcela Pedrosa",
-      },
-    ],
-  },
-};
+});
 
 export default async function PinturaDeAnimalesPage() {
   const works = await listPaintingsByTheme("animal");
