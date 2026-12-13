@@ -108,7 +108,11 @@ export default function ArtistHero({
         <div className="absolute inset-0">
           <Image
             src={resolvedBanner}
-            alt={tr("ah_alt_banner", { name }, `Obra de ${name}`)}
+            alt={tr(
+              "ah_alt_banner",
+              { name },
+              `Pintura al óleo de un bosque con troncos y luz, de ${name}`
+            )}
             fill
             className="object-cover"
             priority

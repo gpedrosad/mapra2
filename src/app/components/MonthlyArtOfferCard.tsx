@@ -65,7 +65,7 @@ export default function MonthlyArtOfferCard({
           <div className="relative lg:col-span-7 flex items-center justify-center">
             <Image
               src={resolvedImageUrl}
-              alt={`Obra ${TITLE}`}
+              alt={`${TITLE}, ${INFO} de Marcela Pedrosa`}
               width={3084}
               height={4160}
               className="w-full h-auto max-h-[520px] object-contain transition-transform duration-700 ease-out group-hover:scale-[1.015]"

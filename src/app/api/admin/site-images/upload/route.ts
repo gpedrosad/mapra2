@@ -42,6 +42,7 @@ export async function POST(request: NextRequest) {
   const formData = await request.formData();
   const mode = formData.get("mode");
   const sectionId = formData.get("sectionId");
+  const alt = formData.get("alt");
   const info = formData.get("info");
   const file = formData.get("file");
 
@@ -117,16 +118,19 @@ export async function POST(request: NextRequest) {
       mode === "gallery-extra"
         ? await createManagedGalleryExtra({
             publicId: payload.public_id,
+            alt: typeof alt === "string" ? alt : undefined,
             info: typeof info === "string" ? info : undefined,
           })
         : mode === "gres-extra"
           ? await createManagedGresExtra({
               publicId: payload.public_id,
+              alt: typeof alt === "string" ? alt : undefined,
               info: typeof info === "string" ? info : undefined,
             })
           : typeof sectionId === "string"
             ? await updateManagedImageSection(sectionId, {
                 publicId: payload.public_id,
+                alt: typeof alt === "string" ? alt : undefined,
                 info: typeof info === "string" ? info : undefined,
               })
             : null;

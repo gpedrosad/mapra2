@@ -44,19 +44,18 @@ export type ManagedImageSection = ManagedImageSectionDefinition & {
   publishedToGallery?: boolean;
 };
 
-/** Respuesta al panel admin: sin identificadores de Cloudinary ni texto alternativo editable. */
+/** Respuesta al panel admin: sin identificadores internos de Cloudinary, con `alt` editable para SEO. */
 export type ManagedImageSectionAdminJson = Omit<
   ManagedImageSection,
-  "publicId" | "defaultPublicId" | "alt"
+  "publicId" | "defaultPublicId"
 >;
 
 export function toManagedImageSectionAdminJson(
   section: ManagedImageSection
 ): ManagedImageSectionAdminJson {
-  const { publicId: _p, defaultPublicId: _d, alt: _a, ...rest } = section;
+  const { publicId: _p, defaultPublicId: _d, ...rest } = section;
   void _p;
   void _d;
-  void _a;
   return rest;
 }
 
@@ -637,6 +636,7 @@ export async function updateManagedImageSection(
 
 export async function createManagedGalleryExtra(values: {
   publicId: string;
+  alt?: string;
   info?: string;
 }) {
   const publicId = values.publicId.trim();
@@ -651,7 +651,9 @@ export async function createManagedGalleryExtra(values: {
     id: `gallery.extra.${Date.now()}`,
     label: `Pintura extra ${nextIndex}`,
     publicId,
-    alt: `Pintura extra ${nextIndex} de Marcela Pedrosa`,
+    alt:
+      values.alt?.trim() ||
+      `Pintura al óleo original N° ${nextIndex} de Marcela Pedrosa`,
     info: values.info?.trim() || "óleo sobre tela",
   };
 
@@ -664,6 +666,7 @@ export async function createManagedGalleryExtra(values: {
 
 export async function createManagedGresExtra(values: {
   publicId: string;
+  alt?: string;
   info?: string;
 }) {
   const publicId = values.publicId.trim();
@@ -678,7 +681,9 @@ export async function createManagedGresExtra(values: {
     id: `gres.extra.${Date.now()}`,
     label: `Cerámica gres extra ${nextIndex}`,
     publicId,
-    alt: `Pieza en gres ${nextIndex} de Marcela Pedrosa`,
+    alt:
+      values.alt?.trim() ||
+      `Pieza de cerámica en gres N° ${nextIndex} de Marcela Pedrosa`,
     info: values.info?.trim() || "cerámica gres",
   };
 
