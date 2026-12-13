@@ -1,20 +1,16 @@
 import type { Metadata } from "next";
 import ContactForm from "../components/ContactForm";
 import Footer from "../components/Footer";
-import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-const BASE_URL = SITE_URL;
-
-export const metadata: Metadata = {
-  title: {
-    absolute: "Contacto | Marcela Pedrosa — Pintura y Arte en Concepción",
-  },
+export const metadata: Metadata = pageMetadata({
+  title: "Contacto | Marcela Pedrosa — Pintura y Arte en Concepción",
   description:
     "Contacta a Marcela Pedrosa en Concepción por WhatsApp o correo para consultar pinturas originales al óleo, cerámica gres, encargos o visitas al taller.",
-  alternates: {
-    canonical: `${BASE_URL}/contacto`,
-  },
-};
+  path: "/contacto",
+  ogImageKey: "bosque",
+  imageAlt: "Contacto de Marcela Pedrosa, pintora en Concepción",
+});
 
 export default function ContactoPage() {
   return (

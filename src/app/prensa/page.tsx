@@ -2,26 +2,16 @@ import type { Metadata } from "next";
 import Prensa from "../components/Prensa";
 import Footer from "../components/Footer";
 import { getManagedImageUrl } from "@/lib/managed-image-store";
-import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-const BASE_URL = SITE_URL;
-
-export const metadata: Metadata = {
-  title: {
-    absolute: "Prensa | Marcela Pedrosa — Pintura y Arte en Concepción",
-  },
+export const metadata: Metadata = pageMetadata({
+  title: "Prensa | Marcela Pedrosa — Pintura y Arte en Concepción",
   description:
     "Prensa, entrevistas y exposiciones de Marcela Pedrosa, pintora y artista visual en Concepción. Cobertura de su trayectoria en arte y pintura.",
-  alternates: {
-    canonical: `${BASE_URL}/prensa`,
-  },
-  openGraph: {
-    title: "Prensa | Marcela Pedrosa",
-    description:
-      "Recortes, entrevistas y menciones sobre la pintura y el arte de Marcela Pedrosa en Concepción.",
-    url: `${BASE_URL}/prensa`,
-  },
-};
+  path: "/prensa",
+  ogImageKey: "prensa",
+  imageAlt: "Recorte de prensa sobre Marcela Pedrosa en Concepción",
+});
 
 export default async function PrensaPage() {
   const pressImageUrl = await getManagedImageUrl("press.feature.image");

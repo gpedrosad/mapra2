@@ -1,29 +1,22 @@
+import type { Metadata } from "next";
 import { ArtGallery } from "../components/ArtCard";
 import type { Artwork } from "../components/ArtCard";
 import Footer from "../components/Footer";
 import ItemListJsonLd from "../components/seo/ItemListJsonLd";
 import { listGresArtworks } from "@/lib/managed-image-store";
+import { pageMetadata } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
 
 const BASE_URL = SITE_URL;
 
-export const metadata = {
-  title: {
-    absolute: "Cerámica Gres | Marcela Pedrosa — Arte en Concepción",
-  },
+export const metadata: Metadata = pageMetadata({
+  title: "Cerámica Gres | Marcela Pedrosa — Arte en Concepción",
   description:
     "Piezas en cerámica gres de alta temperatura creadas por Marcela Pedrosa en Concepción, Chile. Explora los objetos escultóricos y consulta disponibilidad.",
-  openGraph: {
-    title: "Cerámica Gres | Marcela Pedrosa",
-    description:
-      "Selección de piezas en gres. Objetos decorativos y escultóricos desde Concepción, Chile.",
-    url: `${BASE_URL}/esculturas`,
-    type: "website" as const,
-  },
-  alternates: {
-    canonical: `${BASE_URL}/esculturas`,
-  },
-};
+  path: "/esculturas",
+  ogImageKey: "bosque",
+  imageAlt: "Cerámica gres de Marcela Pedrosa en Concepción",
+});
 
 export default async function EsculturasPage() {
   const items: Artwork[] = await listGresArtworks();

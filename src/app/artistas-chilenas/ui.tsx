@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
-import { SITE_URL } from "@/lib/site";
+import { getOgImageUrl } from "@/lib/cloudinary";
+import { ARTIST_NAME, SITE_URL } from "@/lib/site";
 
 export const CLUSTER_PATH = "/artistas-chilenas";
 
@@ -17,6 +18,7 @@ export function perfilMetadata(opts: {
   slug?: string;
 }): Metadata {
   const url = pageUrl(opts.slug);
+  const image = getOgImageUrl("gente", SITE_URL);
   return {
     title: { absolute: opts.title },
     description: opts.description,
@@ -27,6 +29,21 @@ export function perfilMetadata(opts: {
       url,
       type: "article",
       locale: "es_CL",
+      siteName: `${ARTIST_NAME} — Pintura y Arte`,
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: opts.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: opts.title,
+      description: opts.description,
+      images: [image],
     },
   };
 }

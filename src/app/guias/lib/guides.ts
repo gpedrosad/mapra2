@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getOgImageUrl } from "@/lib/cloudinary";
-import { SITE_URL } from "@/lib/site";
+import { ARTIST_NAME, SITE_URL } from "@/lib/site";
 import { cuidarColgarOleo } from "./content/cuidar-colgar-oleo";
 import { elegirCuadroComedor } from "./content/elegir-cuadro-comedor";
 import { elegirCuadroLiving } from "./content/elegir-cuadro-living";
@@ -174,6 +174,7 @@ export function guideMetadata(guide: Guide): Metadata {
       url,
       type: "article",
       locale: "es_CL",
+      siteName: `${ARTIST_NAME} — Pintura y Arte`,
       images: [
         {
           url: image,

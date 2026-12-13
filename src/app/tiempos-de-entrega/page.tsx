@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../components/Footer";
-import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-const BASE_URL = SITE_URL;
-
-export const metadata: Metadata = {
-  title: "Tiempos de Entrega",
+export const metadata: Metadata = pageMetadata({
+  title: "Tiempos de Entrega | Marcela Pedrosa",
   description:
     "Plazos de entrega de obras originales y cerámica gres de Marcela Pedrosa: 48 horas en el Biobío y 3 a 5 días hábiles a otras regiones de Chile sin enmarcar.",
-  alternates: {
-    canonical: `${BASE_URL}/tiempos-de-entrega`,
-  },
-};
+  path: "/tiempos-de-entrega",
+  ogImageKey: "bosque",
+  imageAlt: "Tiempos de entrega de obras de Marcela Pedrosa",
+});
 
 export default function TiemposEntregaPage() {
   return (

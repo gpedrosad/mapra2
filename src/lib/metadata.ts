@@ -13,6 +13,7 @@ type PageMetadataInput = {
   image?: string;
   imageAlt?: string;
   ogImageKey?: SiteImageKey;
+  type?: "website" | "profile" | "article";
   noIndex?: boolean;
 };
 
@@ -24,6 +25,7 @@ export function pageMetadata({
   image,
   imageAlt,
   ogImageKey = "bosque",
+  type = "website",
   noIndex = false,
 }: PageMetadataInput): Metadata {
   const canonical = path === "/" ? SITE_URL : absoluteUrl(path);
@@ -37,7 +39,7 @@ export function pageMetadata({
     keywords,
     alternates: { canonical },
     openGraph: {
-      type: "website",
+      type,
       locale: "es_CL",
       url: canonical,
       siteName: `${ARTIST_NAME} — Pintura y Arte`,

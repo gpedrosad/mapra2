@@ -9,7 +9,7 @@ import {
   GuideBreadcrumb,
   RelatedGuides,
 } from "../components/seo/GuideParts";
-import { getOgImageUrl } from "@/lib/cloudinary";
+import { pageMetadata } from "@/lib/metadata";
 import { listPaintingsByTheme, paintingItemUrl } from "@/lib/seo-artworks";
 import { SITE_URL } from "@/lib/site";
 
@@ -26,10 +26,13 @@ const FAQS = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: { absolute: "Retratos al óleo en Chile | Marcela Pedrosa" },
+export const metadata: Metadata = pageMetadata({
+  title: "Retratos al óleo en Chile | Marcela Pedrosa",
   description:
     "Retratos al óleo de Marcela Pedrosa: tres obras publicadas, una de 100×130. Rostros de cerca y color en planos. Consulta disponibilidad por WhatsApp.",
+  path: "/retratos-al-oleo",
+  ogImageKey: "mujer",
+  imageAlt: "Retrato al óleo de una mujer, con el rostro en azul, naranja y violeta, de Marcela Pedrosa",
   keywords: [
     "retratos al óleo",
     "retrato óleo chile",
@@ -37,22 +40,7 @@ export const metadata: Metadata = {
     "pintura de rostros",
     "marcela pedrosa retrato",
   ],
-  alternates: { canonical: `${BASE_URL}/retratos-al-oleo` },
-  openGraph: {
-    title: "Retratos al óleo | Marcela Pedrosa",
-    description: "Tres retratos al óleo publicados. La disponibilidad se consulta.",
-    url: `${BASE_URL}/retratos-al-oleo`,
-    type: "website",
-    images: [
-      {
-        url: getOgImageUrl("mujer", BASE_URL),
-        width: 1200,
-        height: 630,
-        alt: "Retrato al óleo de una mujer, con el rostro en azul, naranja y violeta, de Marcela Pedrosa",
-      },
-    ],
-  },
-};
+});
 
 export default async function RetratosAlOleoPage() {
   const works = await listPaintingsByTheme("retrato");

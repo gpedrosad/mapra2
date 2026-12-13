@@ -3,18 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
-import { getOgImageUrl, getSiteImageUrl } from "@/lib/cloudinary";
+import { getSiteImageUrl } from "@/lib/cloudinary";
 import { getManagedImageUrl } from "@/lib/managed-image-store";
-import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
-const BASE_URL = SITE_URL;
-
-export const metadata: Metadata = {
-  title: {
-    absolute: "Pintora en Concepción — Óleo sobre Tela | Marcela Pedrosa",
-  },
+export const metadata: Metadata = pageMetadata({
+  title: "Pintora en Concepción — Óleo sobre Tela | Marcela Pedrosa",
   description:
     "Marcela Pedrosa, pintora en Concepción, Región del Biobío. Óleo sobre tela e impresionismo figurativo desde su taller. Consulta obras disponibles.",
+  path: "/pintora-concepcion",
+  type: "profile",
+  ogImageKey: "bosque",
+  imageAlt: "Obra de Marcela Pedrosa, pintora en Concepción",
   keywords: [
     "pintora concepción",
     "pintora penquista",
@@ -27,25 +27,7 @@ export const metadata: Metadata = {
     "arte concepción chile",
     "marcela pedrosa",
   ],
-  openGraph: {
-    title: "Marcela Pedrosa - Pintora en Concepción, Chile",
-    description:
-      "Pintora profesional en Concepción especializada en óleo sobre tela e impresionismo figurativo. Taller de arte en la Región del Biobío.",
-    url: `${BASE_URL}/pintora-concepcion`,
-    type: "profile",
-    images: [
-      {
-        url: getOgImageUrl("bosque", BASE_URL),
-        width: 1200,
-        height: 630,
-        alt: "Obra de Marcela Pedrosa, pintora en Concepción",
-      },
-    ],
-  },
-  alternates: {
-    canonical: `${BASE_URL}/pintora-concepcion`,
-  },
-};
+});
 
 export default async function PintoraConcepcionPage() {
   const heroImageUrl =

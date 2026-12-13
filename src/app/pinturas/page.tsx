@@ -4,18 +4,19 @@ import Footer from "../components/Footer";
 import ItemListJsonLd from "../components/seo/ItemListJsonLd";
 import { listCatalogArtworks } from "@/lib/artworks";
 import { listGalleryArtworks } from "@/lib/managed-image-store";
-import { getOgImageUrl } from "@/lib/cloudinary";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { absoluteUrl, SITE_URL } from "@/lib/site";
 
 const BASE_URL = SITE_URL;
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Pinturas originales al óleo en Concepción | Marcela Pedrosa",
-  },
+export const metadata: Metadata = pageMetadata({
+  title: "Pinturas originales al óleo en Concepción | Marcela Pedrosa",
   description:
     "Óleos sobre tela de Marcela Pedrosa, pintados en su taller de Concepción. Mira cada obra y sus medidas, y consulta disponibilidad.",
+  path: "/pinturas",
+  ogImageKey: "bosque",
+  imageAlt: "Pinturas de Marcela Pedrosa en Concepción",
   keywords: [
     "pinturas Marcela Pedrosa",
     "pintura Concepción",
@@ -24,25 +25,7 @@ export const metadata: Metadata = {
     "galería pintura Chile",
     "arte Concepción",
   ],
-  openGraph: {
-    title: "Pinturas originales al óleo en Concepción | Marcela Pedrosa",
-    description:
-      "Óleos sobre tela de Marcela Pedrosa, pintados en su taller de Concepción. Mira cada obra y sus medidas, y consulta disponibilidad.",
-    url: `${BASE_URL}/pinturas`,
-    type: "website",
-    images: [
-      {
-        url: getOgImageUrl("bosque", BASE_URL),
-        width: 1200,
-        height: 630,
-        alt: "Pinturas de Marcela Pedrosa en Concepción",
-      },
-    ],
-  },
-  alternates: {
-    canonical: `${BASE_URL}/pinturas`,
-  },
-};
+});
 
 export default async function PinturasPage() {
   const [items, catalogWorks] = await Promise.all([

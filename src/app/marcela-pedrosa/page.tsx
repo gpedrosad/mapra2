@@ -3,18 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
-import { getAbsoluteSiteImageUrl, getOgImageUrl, getSiteImageUrl } from "@/lib/cloudinary";
+import { getAbsoluteSiteImageUrl, getSiteImageUrl } from "@/lib/cloudinary";
 import { getManagedImageUrl } from "@/lib/managed-image-store";
+import { pageMetadata } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
 
 const BASE_URL = SITE_URL;
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Marcela Pedrosa | Pintora y Artista Visual en Concepción",
-  },
+export const metadata: Metadata = pageMetadata({
+  title: "Marcela Pedrosa | Pintora y Artista Visual en Concepción",
   description:
     "Biografía y trayectoria de Marcela Pedrosa, pintora y artista visual de Concepción. Óleo sobre tela, impresionismo figurativo, cerámica y taller en el Biobío.",
+  path: "/marcela-pedrosa",
+  type: "profile",
+  ogImageKey: "MarcelaPedrosa",
+  imageAlt: "Marcela Pedrosa, pintora y artista visual en Concepción",
   keywords: [
     "Marcela Pedrosa",
     "Marcela Pedrosa pintora",
@@ -24,25 +27,7 @@ export const metadata: Metadata = {
     "artista visual penquista",
     "pintora Biobío",
   ],
-  openGraph: {
-    title: "Marcela Pedrosa | Pintora en Concepción",
-    description:
-      "Artista visual chilena especializada en óleo e impresionismo figurativo. Trayectoria, obras y taller en Concepción.",
-    url: `${BASE_URL}/marcela-pedrosa`,
-    type: "profile",
-    images: [
-      {
-        url: getOgImageUrl("MarcelaPedrosa", BASE_URL),
-        width: 1200,
-        height: 630,
-        alt: "Marcela Pedrosa, pintora y artista visual en Concepción",
-      },
-    ],
-  },
-  alternates: {
-    canonical: `${BASE_URL}/marcela-pedrosa`,
-  },
-};
+});
 
 const profilePageSchema = {
   "@context": "https://schema.org",

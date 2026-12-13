@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getOgImageUrl } from "@/lib/cloudinary";
-import { SITE_URL } from "@/lib/site";
+import { ARTIST_NAME, SITE_URL } from "@/lib/site";
 import type { CuadroPage } from "./catalog";
 
 export function cuadroMetadata(page: CuadroPage): Metadata {
@@ -17,6 +17,7 @@ export function cuadroMetadata(page: CuadroPage): Metadata {
       url,
       type: "website",
       locale: "es_CL",
+      siteName: `${ARTIST_NAME} — Pintura y Arte`,
       images: [
         {
           url: image,
