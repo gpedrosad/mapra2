@@ -115,7 +115,7 @@ export default function Prensa({ item = defaultItem, className = "" }: Props) {
             </div>
           )}
 
-          <h3
+          <h2
             id={titleId}
             className={[
               "mt-4 text-xl sm:text-2xl lg:text-[26px]",
@@ -124,7 +124,7 @@ export default function Prensa({ item = defaultItem, className = "" }: Props) {
             ].join(" ")}
           >
             {title}
-          </h3>
+          </h2>
 
           {deck && (
             <p className="mt-3 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">

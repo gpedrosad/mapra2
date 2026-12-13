@@ -40,7 +40,7 @@ export default async function EsculturasPage() {
       <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
         <header className="mb-8 sm:mb-10">
           <h1 className="text-3xl font-semibold tracking-tight text-[#0F3B2E] sm:text-4xl">
-            Cerámica gres
+            Cerámica gres artística en Concepción
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-700 sm:text-base">
             Piezas en gres de alta temperatura. Toca o haz clic en una imagen para

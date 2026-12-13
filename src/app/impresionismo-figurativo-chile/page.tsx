@@ -165,7 +165,7 @@ export default async function ImpresionismoFigurativoChilePage() {
             </p>
 
             <div className="bg-surface rounded-xl p-6 mb-8">
-              <h4 className="font-semibold text-ink mb-4">Características del Impresionismo Figurativo:</h4>
+              <h3 className="font-semibold text-ink mb-4">Características del Impresionismo Figurativo:</h3>
               <ul className="space-y-3 text-ink-body">
                 <li className="flex items-start">
                   <span className="text-brand mr-2">•</span>

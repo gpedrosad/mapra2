@@ -19,7 +19,7 @@ export default function ContactoPage() {
         <p className="text-[11px] uppercase tracking-[0.2em] text-ink-subtle mb-3 text-center sm:text-left">
           Escribime
         </p>
-        <ContactForm />
+        <ContactForm heading="Contacto — Taller de Arte en Concepción" />
       </section>
       <Footer email="contacto@marcelapedrosa.com" />
     </main>

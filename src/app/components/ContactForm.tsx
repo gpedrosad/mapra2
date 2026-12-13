@@ -9,6 +9,8 @@ type ContactFormProps = {
   phone?: string;
   /** Plantilla del mensaje. Tokens: {name}, {email}, {message} */
   messageTemplate?: string;
+  /** Encabezado H1 opcional para páginas con título específico */
+  heading?: string;
   className?: string;
 };
 
@@ -34,6 +36,7 @@ const inputClass = [
 export default function ContactForm({
   phone = "+56 9 5618 9912",
   messageTemplate = "Hola, soy {name} ({email}). {message}",
+  heading,
   className = "",
 }: ContactFormProps) {
   const { t } = useLanguage();
@@ -97,7 +100,7 @@ export default function ContactForm({
     >
       <header className="mb-6">
         <h1 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-ink">
-          {L.title}
+          {heading || L.title}
         </h1>
         <p className="mt-2 text-sm text-ink-muted leading-relaxed">{L.subtitle}</p>
       </header>

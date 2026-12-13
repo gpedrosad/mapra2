@@ -50,7 +50,7 @@ export default async function PinturasPage() {
       <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-10 sm:py-12">
         <header className="mb-8 sm:mb-10">
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#0F3B2E]">
-            Pinturas
+            Pinturas originales al óleo en Concepción
           </h1>
           <p className="mt-2 max-w-2xl text-sm sm:text-base text-zinc-700 leading-relaxed">
             Selección de obras originales en óleo. Pintura y arte de Marcela Pedrosa
