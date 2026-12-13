@@ -128,9 +128,9 @@ export function ArtGallery({
         {displayItems.map((item, idx) => (
           <motion.article
             key={item.id}
-            initial={{ opacity: 0, y: 10 }}
+            initial={idx < 4 ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.04 }}
+            transition={idx < 4 ? undefined : { delay: (idx - 4) * 0.04 }}
             className="overflow-hidden bg-transparent border border-zinc-200/80 dark:border-zinc-800 shadow-sm inline-block w-full mb-6"
             style={{ breakInside: "avoid" }}
           >

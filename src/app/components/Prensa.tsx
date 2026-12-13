@@ -63,7 +63,7 @@ export default function Prensa({ item = defaultItem, className = "" }: Props) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 10 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
       aria-labelledby={titleId}
