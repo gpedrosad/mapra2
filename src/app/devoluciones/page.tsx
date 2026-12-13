@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
 const BASE_URL = SITE_URL;
 
 export const metadata: Metadata = {
-  title: "Política de Devolución — Marcela Pedrosa",
+  title: "Política de Devolución",
   description: "Cambios y devoluciones según normativa aplicable.",
   alternates: {
     canonical: `${BASE_URL}/devoluciones`,

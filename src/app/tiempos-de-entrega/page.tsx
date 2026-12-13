@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
 const BASE_URL = SITE_URL;
 
 export const metadata: Metadata = {
-  title: "Tiempos de Entrega — Marcela Pedrosa",
+  title: "Tiempos de Entrega",
   description: "Plazos de entrega de obras originales y cerámica gres.",
   alternates: {
     canonical: `${BASE_URL}/tiempos-de-entrega`,
