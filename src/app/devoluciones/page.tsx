@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../components/Footer";
-import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Política de Devolución | Marcela Pedrosa",
-  description:
-    "Cambios y devoluciones de obras de Marcela Pedrosa según SERNAC: 10 días para devolución y 3 meses de garantía por fallas. Enmarcado a medida excluido.",
-  path: "/devoluciones",
-  ogImageKey: "bosque",
-  imageAlt: "Política de devolución de Marcela Pedrosa",
-});
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+
+export const metadata: Metadata = {
+  title: "Política de Devolución — Marcela Pedrosa",
+  description: "Cambios y devoluciones según normativa aplicable.",
+  alternates: {
+    canonical: `${BASE_URL}/devoluciones`,
+  },
+};
 
 export default function DevolucionesPage() {
   return (

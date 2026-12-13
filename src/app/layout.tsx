@@ -105,7 +105,7 @@ export default function RootLayout({
         <JsonLd
           name={ARTIST_NAME}
           jobTitle="Pintora y artista visual"
-          nationality="Chile"
+          nationality="Chilena"
           homeLocation={{
             "@type": "Place",
             name: "Concepción, Chile",

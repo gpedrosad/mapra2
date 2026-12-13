@@ -2,7 +2,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLanguage } from "./LanguageContext";
 import { getSiteImageUrl } from "@/lib/cloudinary";
@@ -62,11 +61,9 @@ export default function Prensa({ item = defaultItem, className = "" }: Props) {
   const date = tr(item.date, fallbackDate);
   const ctaLabel = tr(item.ctaLabel, fallbackCta);
 
-  const resolvedImageUrl = item.imageUrl?.trim() || getSiteImageUrl("prensa");
-
   return (
     <motion.article
-      initial={false}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
       aria-labelledby={titleId}
@@ -83,19 +80,17 @@ export default function Prensa({ item = defaultItem, className = "" }: Props) {
       <div className="lg:grid lg:grid-cols-12 lg:gap-0">
         {/* Imagen (en desktop queda a la izquierda) */}
         <figure className="relative lg:col-span-7 bg-transparent">
-          <Image
-            src={resolvedImageUrl}
+          <img
+            src={item.imageUrl}
             alt={t("pr_alt", { name: "Marcela Pedrosa" })}
-            width={2552}
-            height={3040}
-            priority
-            sizes="(max-width: 1024px) 100vw, 58vw"
             className={[
               "block w-full h-auto",
               "lg:h-full lg:object-contain lg:p-8",
               "transition-transform duration-300",
               "group-hover:scale-[1.01]",
             ].join(" ")}
+            loading="lazy"
+            decoding="async"
           />
         </figure>
 
@@ -115,7 +110,7 @@ export default function Prensa({ item = defaultItem, className = "" }: Props) {
             </div>
           )}
 
-          <h2
+          <h3
             id={titleId}
             className={[
               "mt-4 text-xl sm:text-2xl lg:text-[26px]",
@@ -124,7 +119,7 @@ export default function Prensa({ item = defaultItem, className = "" }: Props) {
             ].join(" ")}
           >
             {title}
-          </h2>
+          </h3>
 
           {deck && (
             <p className="mt-3 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed">

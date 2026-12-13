@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "../components/Footer";
-import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Política de Privacidad | Marcela Pedrosa",
-  description:
-    "Política de privacidad de marcelapedrosa.com: conoce cómo recopilamos, utilizamos y protegemos tu información personal y el uso de cookies en este sitio.",
-  path: "/privacidad",
-  ogImageKey: "bosque",
-  imageAlt: "Política de privacidad de marcelapedrosa.com",
-});
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
+
+export const metadata: Metadata = {
+  title: "Política de Privacidad — Marcela Pedrosa",
+  description: "Cómo recopilamos, utilizamos y protegemos su información en mpedrosa.studio.",
+  alternates: {
+    canonical: `${BASE_URL}/privacidad`,
+  },
+};
 
 export default function PrivacidadPage() {
   return (

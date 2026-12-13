@@ -1,7 +1,7 @@
 /** Constantes públicas del sitio (SEO / contacto). */
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://marcelapedrosa.com"
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://mpedrosa.studio"
 ).replace(/\/+$/, "");
 
 export const ARTIST_NAME = "Marcela Pedrosa";

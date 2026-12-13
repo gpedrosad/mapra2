@@ -9,10 +9,12 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Inicio", href: "/" },
   { label: "Pinturas", href: "/pinturas" },
   { label: "Cerámica Gres", href: "/esculturas" },
-  { label: "Comprar", href: "/comprar-pintura-concepcion" },
-  { label: "Encargos", href: "/encargos-pintura" },
   { label: "La artista", href: "/marcela-pedrosa" },
+  { label: "Pintora Concepción", href: "/pintora-concepcion" },
   { label: "Prensa", href: "/prensa" },
+  { label: "Tiempos de entrega", href: "/tiempos-de-entrega" },
+  { label: "Política de Privacidad", href: "/privacidad" },
+  { label: "Política de Devolución", href: "/devoluciones" },
   { label: "Contacto", href: "/contacto" },
 ];
 

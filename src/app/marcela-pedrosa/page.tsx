@@ -3,21 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
-import { getAbsoluteSiteImageUrl, getSiteImageUrl } from "@/lib/cloudinary";
+import { getAbsoluteSiteImageUrl, getOgImageUrl, getSiteImageUrl } from "@/lib/cloudinary";
 import { getManagedImageUrl } from "@/lib/managed-image-store";
-import { pageMetadata } from "@/lib/metadata";
-import { SITE_URL } from "@/lib/site";
 
-const BASE_URL = SITE_URL;
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mpedrosa.studio";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Marcela Pedrosa | Pintora y Artista Visual en Concepción",
+export const metadata: Metadata = {
+  title: {
+    absolute: "Marcela Pedrosa | Pintora y Artista Visual en Concepción",
+  },
   description:
     "Biografía y trayectoria de Marcela Pedrosa, pintora y artista visual de Concepción. Óleo sobre tela, impresionismo figurativo, cerámica y taller en el Biobío.",
-  path: "/marcela-pedrosa",
-  type: "profile",
-  ogImageKey: "MarcelaPedrosa",
-  imageAlt: "Marcela Pedrosa, pintora y artista visual en Concepción",
   keywords: [
     "Marcela Pedrosa",
     "Marcela Pedrosa pintora",
@@ -27,27 +23,56 @@ export const metadata: Metadata = pageMetadata({
     "artista visual penquista",
     "pintora Biobío",
   ],
-});
-
-const profilePageSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  name: "Marcela Pedrosa — Pintora y Artista Visual en Concepción",
-  url: `${BASE_URL}/marcela-pedrosa`,
-  inLanguage: "es-CL",
-  mainEntity: {
-    "@id": `${BASE_URL}/#artist`,
-  },
-  primaryImageOfPage: {
-    "@type": "ImageObject",
-    contentUrl: getAbsoluteSiteImageUrl("MarcelaPedrosa", BASE_URL),
+  openGraph: {
+    title: "Marcela Pedrosa | Pintora en Concepción",
+    description:
+      "Artista visual chilena especializada en óleo e impresionismo figurativo. Trayectoria, obras y taller en Concepción.",
     url: `${BASE_URL}/marcela-pedrosa`,
-    caption: "Retrato de Marcela Pedrosa, pintora y artista visual en Concepción",
-    creditText: "Marcela Pedrosa",
-    creator: { "@id": `${BASE_URL}/#artist` },
-    copyrightNotice: "© Marcela Pedrosa",
-    acquireLicensePage: `${BASE_URL}/comprar-pintura-concepcion`,
+    type: "profile",
+    images: [
+      {
+        url: getOgImageUrl("MarcelaPedrosa", BASE_URL),
+        width: 1200,
+        height: 630,
+        alt: "Marcela Pedrosa, pintora y artista visual en Concepción",
+      },
+    ],
   },
+  alternates: {
+    canonical: `${BASE_URL}/marcela-pedrosa`,
+  },
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": ["Person", "VisualArtist"],
+  name: "Marcela Pedrosa",
+  url: `${BASE_URL}/marcela-pedrosa`,
+  image: getAbsoluteSiteImageUrl("MarcelaPedrosa", BASE_URL),
+  jobTitle: "Pintora y artista visual",
+  nationality: "Chilena",
+  homeLocation: {
+    "@type": "Place",
+    name: "Concepción, Chile",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Concepción",
+    addressRegion: "Biobío",
+    addressCountry: "CL",
+  },
+  email: "contacto@marcelapedrosa.com",
+  telephone: "+56 9 5618 9912",
+  description:
+    "Pintora y artista visual de Concepción especializada en óleo sobre tela, impresionismo figurativo y cerámica artística.",
+  knowsAbout: [
+    "Pintura",
+    "Óleo sobre tela",
+    "Impresionismo figurativo",
+    "Arte en Concepción",
+    "Cerámica artística",
+  ],
+  mainEntityOfPage: `${BASE_URL}/marcela-pedrosa`,
 };
 
 export default async function MarcelaPedrosaPage() {
@@ -59,7 +84,7 @@ export default async function MarcelaPedrosaPage() {
     <main className="min-h-screen bg-[var(--background)]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
 
       <section className="relative py-16 sm:py-20 lg:py-24">
@@ -80,7 +105,6 @@ export default async function MarcelaPedrosaPage() {
               fill
               className="object-cover"
               priority
-              sizes="(max-width: 448px) 100vw, 448px"
             />
           </div>
         </div>
