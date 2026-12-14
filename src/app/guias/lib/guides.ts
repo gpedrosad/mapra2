@@ -69,7 +69,7 @@ export const GUIDES: Guide[] = [
       "Hola Marcela, estoy comparando óleo y acrílico. Me interesa ver obras al óleo y te cuento el espacio.",
     consultaIntro:
       "Las pinturas publicadas de Marcela son óleo sobre tela. El acrílico no está en la galería.",
-    modified: "2026-11-08",
+    modified: "2026-12-14",
     blocks: oleoVsAcrilico,
   },
   {

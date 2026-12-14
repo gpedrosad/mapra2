@@ -8,6 +8,21 @@ export const oleoVsAcrilico: Block[] = [
   },
   {
     type: "h2",
+    text: "Diferencias entre óleo y acrílico en resumen",
+  },
+  {
+    type: "ul",
+    items: [
+      "Aglutinante: el óleo une el pigmento con un aceite secante, casi siempre de linaza; el acrílico, con una resina sintética en dispersión acuosa.",
+      "Secado: el óleo seca más lento y su película sigue endureciendo con el tiempo; el acrílico seca más rápido y queda flexible.",
+      "Superficie y brillo: el óleo permite fundir colores, hacer veladuras y dejar pasta en relieve; el acrílico favorece bordes nítidos y puede quedar mate, satinado o brillante según el medio.",
+      "Olor: un óleo recién pintado puede oler al aceite mientras seca; el acrílico seco casi no huele.",
+      "Cuidado y barniz: el óleo se barniza recién cuando la película asentó y pide distancia del sol, la humedad y el calor; el acrílico a veces lleva un barniz acrílico removible.",
+      "En la ficha: la obra se nombra por medio y soporte, como «óleo sobre tela» o «acrílico sobre tela».",
+    ],
+  },
+  {
+    type: "h2",
     text: "Qué es cada técnica",
   },
   {
@@ -92,5 +107,33 @@ export const oleoVsAcrilico: Block[] = [
   {
     type: "p",
     text: "En este sitio las obras publicadas son óleo sobre tela. Para ver una ficha: [Bosque con luz entre troncos](/pinturas/bosque-troncos-luz), [Retrato de mujer](/pinturas/retrato-de-mujer) y [Grupo de figuras](/pinturas/grupo-de-figuras). El acrílico no está en la galería. La compra con envío está en [comprar cuadros al óleo](/comprar-cuadros-al-oleo-chile).",
+  },
+  {
+    type: "h2",
+    text: "Preguntas frecuentes sobre óleo y acrílico",
+  },
+  {
+    type: "h3",
+    text: "¿Cuál es la diferencia entre óleo y acrílico?",
+  },
+  {
+    type: "p",
+    text: "La diferencia de fondo está en lo que une al pigmento: aceite secante en el óleo y resina sintética al agua en el acrílico. De ahí salen los demás cambios: el óleo seca más lento y deja fundir el color sobre la tela, mientras el acrílico seca más rápido y forma una película flexible. Al comprar, lo que importa es que la ficha diga medio y soporte con claridad.",
+  },
+  {
+    type: "h3",
+    text: "¿Qué dura más, una pintura al óleo o una acrílica?",
+  },
+  {
+    type: "p",
+    text: "Las dos pueden durar mucho si la tela está bien preparada y la obra cuelga en un lugar que la cuida. El óleo pide más atención frente al sol directo, los cambios bruscos de humedad y el calor de una estufa; el acrílico tolera mejor el movimiento de la tela, aunque también puede perder color con luz fuerte. El detalle del cuidado en casa está en [cómo cuidar y colgar una pintura al óleo](/guias/cuidar-y-colgar-pintura-al-oleo).",
+  },
+  {
+    type: "h3",
+    text: "¿Cómo saber si un cuadro es óleo o acrílico?",
+  },
+  {
+    type: "p",
+    text: "A simple vista no siempre se puede, porque una técnica puede imitar el aspecto de la otra. Lo seguro es pedir el medio y el soporte por escrito, y mirar la obra de lado con luz rasante para ver la pasta, las veladuras y el reflejo. No hagas pruebas con solventes ni productos sobre la superficie: si la ficha no lo aclara, pregunta antes de comprar.",
   },
 ];
