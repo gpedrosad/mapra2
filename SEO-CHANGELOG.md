@@ -1,5 +1,19 @@
 # SEO Changelog — mpedrosa.studio
 
+## 2026-12-14 — Contenido nuevo: resumen comparativo y FAQ en óleo vs acrílico
+
+### `src/app/guias/lib/content/oleo-vs-acrilico.ts`
+- BOOST de `/guias/oleo-vs-acrilico` (28 d: 78 impresiones, 0 clics, posición media 15,2, creciendo x6,9).
+- Insertado justo después del lead un bloque h2 «Diferencias entre óleo y acrílico en resumen» con una lista de 6 ítems (aglutinante, secado, superficie/brillo, olor, cuidado/barniz, nombre en la ficha), basada solo en lo que ya explica la guía. Secado descrito solo de forma cualitativa.
+- Agregado al final un bloque h2 «Preguntas frecuentes sobre óleo y acrílico» con 3 pares h3 + p: diferencia entre óleo y acrílico, cuál dura más y cómo saber si un cuadro es óleo o acrílico (sin pruebas químicas ni solventes). Enlace interno a `/guias/cuidar-y-colgar-pintura-al-oleo`.
+- Queries reales objetivo (90 d): «oleo vs acrilico» 5 impr, pos 45,4; «pintura al óleo o acrílico» 4 impr, pos 47,5; «diferencia entre oleo y acrilico» 2 impr, pos 40; «acrilico vs oleo» 2 impr, pos 6,5; «cual es la diferencia entre oleo y acrilico» 1 impr, pos 9; «diferencia entre pintura oleo y acrilica» 1 impr, pos 10; «pintura al oleo vs acrilico» 1 impr, pos 8.
+- Bloques existentes sin cambios.
+
+### `src/app/guias/lib/guides.ts`
+- Entrada `oleo-vs-acrilico`: solo `modified` de "2026-11-08" a "2026-12-14". Sin cambios en title, h1, description ni metaDescription.
+
+Medir: 2026-12-28 (14 d) y 2027-01-11 (28 d)
+
 ## 2026-12-05 — CTR 2026-12-05: perfil de Totoy Zamudio
 
 Search Console (último día completo 2026-12-04). 90d: 38 clics / 1.619 impr / CTR 2.35 % / pos 11.9. 7d (2026-11-28..2026-12-04): 9 clics / 262 impr / CTR 3.44 % / pos 14.6 vs prev7 (2026-11-21..2026-11-27): 4 clics / 226 impr / CTR 1.77 % / pos 16.5. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-19 (14 d).
