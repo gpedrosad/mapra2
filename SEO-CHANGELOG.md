@@ -1,5 +1,28 @@
 # SEO Changelog — mpedrosa.studio
 
+## 2026-12-16 — Contenido nuevo: resumen y FAQ en el perfil de Henriette Petit
+
+### `/artistas-chilenas/henriette-petit`
+- `modified` actualizado a `2026-12-16`. Sin cambios en TITLE, DESCRIPTION, h1, kicker, person ni en los párrafos existentes.
+- Nuevo h2 «Henriette o Enriqueta Petit: claves de su obra», insertado antes del párrafo final. Resume solo hechos que ya estaban en la página: el nombre completo y sus dos formas, el Grupo Montparnasse (1923), el retrato y el desnudo femenino, la paleta de ocres y tierras con contornos oscuros, y las colecciones donde hay obras (MNBA, colección Philips, Casona Santa Rosa de Apoquindo). Incluye un enlace interno a `/artistas-chilenas/camilo-mori`, condiscípulo de Petit.
+- Nuevo h2 «Preguntas frecuentes sobre Henriette Petit» con 3 preguntas en h3: nombre Henriette/Enriqueta, grupo y dónde ver obras.
+- Nuevo JSON-LD `FAQPage` que se genera desde el mismo array `FAQS`. Así el texto del schema es idéntico al visible.
+- Queries reales que motivan el cambio:
+  - Página (28 d): 25 impresiones, posición media 16.
+  - «henriette petit»: 22 impresiones en 90 d (posición 6,9). En 28 d cayó a 8 impresiones (posición 14,2).
+  - «enriqueta petit»: 7 impresiones en 90 d (posición 9,7) y 4 impresiones en 28 d (posición 11,0).
+  - «henriette petit obras»: 1 impresión (posición 18,0).
+- Objetivo: recuperar la posición de «henriette petit», reforzar la variante «enriqueta petit» y responder la intención «obras» con la sección sobre dónde ver su obra.
+
+Medir: 2026-12-30 (14 d) y 2027-01-13 (28 d)
+
+## 2026-12-15 — (corrida CTR día por medio, copiado de ctr-tracking) Medición 14 d CTR 2026-12-01 (Celia Castro, Aurora Mira) · sin cambios hoy
+
+Medición 14 d (2026-12-15) del lote CTR 2026-12-01. Ventanas: antes 2026-11-17..11-30 vs después 2026-12-01..12-14 (GSC dataState all, filtro por URL).
+- /artistas-chilenas/celia-castro: 0/29 (pos 9,5) → 1/10 (10 %, pos 21,2). Muestra mínima y la posición empeoró: sin conclusión, se mantiene.
+- /artistas-chilenas/aurora-mira: 0/2 → 0/2. Sin datos: se mantiene.
+- Hoy sin modelo ni PR: mapra2#41–43 (auditoría Neon, menú/footer, dominio) mergeados por Gonzalo el 13/12 tocan metadata.ts, site.ts, sitemap y landings → CTR congelado hasta 20/12; /guias/oleo-vs-acrilico hasta 21/12.
+
 ## 2026-12-14 — Contenido nuevo: resumen comparativo y FAQ en óleo vs acrílico
 
 ### `src/app/guias/lib/content/oleo-vs-acrilico.ts`
