@@ -11,11 +11,42 @@ export const metadata = perfilMetadata({
   slug: "henriette-petit",
 });
 
+const FAQS = [
+  {
+    question: "¿Henriette Petit y Enriqueta Petit son la misma persona?",
+    answer:
+      "Sí. Henriette Petit es el nombre con que se conoce a Ana Enriqueta Petit Marfán, pintora chilena nacida en Santiago el 3 de marzo de 1894 y muerta en la misma ciudad el 9 de diciembre de 1983.",
+  },
+  {
+    question: "¿A qué grupo perteneció Henriette Petit?",
+    answer:
+      "Al Grupo Montparnasse, que ayudó a formar en 1923 con Luis Vargas Rosas, José Perotti y Julio Ortiz de Zárate. El grupo expuso en Santiago ese mismo año.",
+  },
+  {
+    question: "¿Dónde se pueden ver obras de Henriette Petit?",
+    answer:
+      "Hay obras suyas en el Museo Nacional de Bellas Artes, en la colección Philips y en la Casona Santa Rosa de Apoquindo. Su obra no se vende en este sitio.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+
 export default function HenriettePetitPage() {
   return (
     <ProfilePage
       slug="henriette-petit"
-      modified="2026-11-08"
+      modified="2026-12-16"
       h1="Henriette Petit"
       kicker="Enriqueta Petit, pintora del Grupo Montparnasse. Nació en Santiago el 3 de marzo de 1894 y murió en la misma ciudad el 9 de diciembre de 1983."
       description={DESCRIPTION}
@@ -109,6 +140,31 @@ export default function HenriettePetitPage() {
         del museo en Desacatos, sobre prácticas artísticas femeninas entre 1835
         y 1938.
       </p>
+      <h2 className="text-2xl font-semibold text-ink pt-2">Henriette o Enriqueta Petit: claves de su obra</h2>
+      <p>
+        Ana Enriqueta Petit Marfán, conocida como Henriette Petit, también
+        aparece como Enriqueta Petit. Condiscípula de{" "}
+        <Link href="/artistas-chilenas/camilo-mori" className="text-brand underline">
+          Camilo Mori
+        </Link>{" "}
+        en la Escuela de Bellas Artes, participó en 1923 en la formación del
+        Grupo Montparnasse. Sus géneros principales fueron el retrato y el
+        desnudo femenino, pintados con un cromatismo sombrío de ocres y tierras
+        y contornos oscuros, fuertes y expresivos. Hoy hay obras suyas en el
+        Museo Nacional de Bellas Artes, en la colección Philips y en la Casona
+        Santa Rosa de Apoquindo.
+      </p>
+      <h2 className="text-2xl font-semibold text-ink pt-2">Preguntas frecuentes sobre Henriette Petit</h2>
+      {FAQS.map((faq) => (
+        <div key={faq.question}>
+          <h3 className="text-lg font-semibold text-ink pt-2">{faq.question}</h3>
+          <p>{faq.answer}</p>
+        </div>
+      ))}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
       <p>
         Petit cabe en las{" "}
         <Link href="/pintoras-chilenas" className="text-brand underline">
