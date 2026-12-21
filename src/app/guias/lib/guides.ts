@@ -94,10 +94,10 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "que-es-el-impresionismo-figurativo",
-    title: "Impresionismo figurativo: qué es, rasgos y ejemplos",
+    title: "Impresionismo figurativo: qué es y cómo reconocerlo",
     description:
-      "Reconoce el impresionismo figurativo: figura reconocible, pincelada suelta y luz del momento, con ejemplos de bosque y casas de día y de noche.",
-    modified: "2026-12-03",
+      "Qué es el impresionismo figurativo y cómo reconocerlo: figura reconocible, pincelada suelta y luz del momento, con ejemplos al óleo de bosque y casas.",
+    modified: "2026-12-21",
     imageKey: "bosque",
     imageAlt: "Paisaje al óleo en clave de impresionismo figurativo",
     ctaTitle: "¿Quieres ver este lenguaje en una tela?",
@@ -131,12 +131,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "cuanto-cuesta-un-cuadro-original-en-chile",
-    title: "Cuánto cuesta un cuadro original en Chile y por qué",
+    title: "Cuánto cuesta un cuadro pintado a mano en Chile: factores",
     h1: "Cuánto cuesta un cuadro original en Chile",
     description:
       "Factores que mueven el precio de un cuadro original en Chile: tamaño, técnica, circuito y encargo. El monto se consulta al taller.",
     metaDescription:
-      "Qué mueve el valor de un cuadro original: tamaño, soporte, tiempo, trayectoria, marco y despacho. Sin cifras: aprende a pedir el monto con claridad.",
+      "Qué define el valor de un cuadro pintado a mano: tamaño, soporte, tiempo, trayectoria, marco y despacho. Sin cifras: qué preguntar antes de comprar.",
     imageKey: "mujer",
     imageAlt: "Obra original al óleo de Marcela Pedrosa",
     ctaTitle: "¿Quieres el valor de una obra concreta?",
@@ -146,7 +146,7 @@ export const GUIDES: Guide[] = [
       "Hola Marcela, quiero consultar el valor de un cuadro original. Te cuento si busco una obra disponible o un encargo, y las medidas.",
     consultaIntro:
       "Esta guía no publica montos. El valor de una obra de Marcela se pide por WhatsApp o por correo.",
-    modified: "2026-11-08",
+    modified: "2026-12-21",
     blocks: precioCuadroChile,
   },
 ];

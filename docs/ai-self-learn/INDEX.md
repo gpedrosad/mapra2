@@ -1,6 +1,6 @@
 # INDEX — hechos densos (leer primero)
 
-Actualizado: **2026-12-13**
+Actualizado: **2026-12-21**
 
 ## Identidad
 
@@ -88,6 +88,7 @@ Actualizado: **2026-12-13**
 - **Corte 2026-11-10 (brief, dato hasta 2026-11-09):** 90d 22 clics · 829 imp · CTR 2,65 % · pos 9,1. 28d 16/613. 7d 5/361 vs prev7 5/199. Content gap vacío.
 - **Lote 2026-11-10:** title/H1/snippet de `/pinturas/laguna-cordillera-atardecer` (0/4 pos 1,0), `/guias/cuidar-y-colgar-pintura-al-oleo` (0/4 pos 1,8) y `/pinturas/retrato-con-mano` (0/3 pos 2,0). Enlaces no-menú. Sin página nueva. Medir 2026-11-24. Lista: [`docs/seo-lote-2026-11-10.md`](../seo-lote-2026-11-10.md).
 - **PR #41 (2026-12-13):** auditoría Neon. SITE_URL canónico sigue `https://mpedrosa.studio`. Home y páginas del menú (`/`, `/pinturas`, `/esculturas`, `/marcela-pedrosa`, `/pintora-concepcion`, `/prensa`, `/tiempos-de-entrega`, `/privacidad`, `/devoluciones`, `/contacto`) + nav/header/footer/layout/hero/ArtCard/Prensa/ContactForm/oferta del mes = idénticos a `main`. SEO técnico queda en páginas interiores, sitemap (imágenes), JSON-LD de no-menú, caché de imágenes y `llms.txt` con host canónico.
+- **CTR 2026-12-21 (Opus 5.5):** title+meta de `/guias/que-es-el-impresionismo-figurativo`, `/guias/cuanto-cuesta-un-cuadro-original-en-chile` y `/artistas-chilenas/magdalena-mira`. H1 de precio y Magdalena intactos; menú/nav/home intactos; sin cifras. Medir 2027-01-04. [`SEO-CHANGELOG.md`](../../SEO-CHANGELOG.md) · [`docs/seo/ctr-tracking.md`](../seo/ctr-tracking.md).
 - Gap #2: analytics (GA4/Clarity del dominio correcto)
 - Gap #3 (aprobación): diferenciar landings thin, FAQ/GEO, backlinks prensa/IG
 

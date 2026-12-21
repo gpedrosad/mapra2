@@ -1,5 +1,29 @@
 # SEO Changelog — mpedrosa.studio
 
+## 2026-12-21 — Lote CTR 2026-12-21: impresionismo figurativo, cuánto cuesta un cuadro y Magdalena Mira
+
+Solo snippets (title + meta). Cuerpo, menú, nav y home intactos. H1 de la guía de precio y de Magdalena Mira intactos; en impresionismo no hay `h1` propio y el H1 visible sigue al title. Sin páginas nuevas y sin cifras de precio. Copy: claude-opus-5-5. Aplicado 2026-12-21. Medir 2027-01-04 (14 d).
+
+GSC OAuth no está en este entorno (sin `.secrets`); las métricas 28d son las últimas documentadas en este changelog, no un pull de hoy.
+
+### `/guias/que-es-el-impresionismo-figurativo`
+
+Antes (28d documentado 2026-11-05..2026-12-02): 1 clics / 35 impr / CTR 2.86 % / pos 5.2. Consulta objetivo: «impresionismo figurativo» (0/19, pos 3.4 al corte 2026-12-02).
+Title `Impresionismo figurativo: qué es, rasgos y ejemplos` (51) → `Impresionismo figurativo: qué es y cómo reconocerlo` (51). Meta `Reconoce el impresionismo figurativo: figura reconocible, pincelada suelta y luz del momento, con ejemplos de bosque y casas de día y de noche.` (147) → `Qué es el impresionismo figurativo y cómo reconocerlo: figura reconocible, pincelada suelta y luz del momento, con ejemplos al óleo de bosque y casas.` (150). No hay `h1` propio: el H1 visible sigue a `title`. `modified` y lastmod: 2026-12-03 → 2026-12-21.
+Modelo: claude-opus-5-5. Aplicado 2026-12-21. Medir 2027-01-04 (14 d).
+
+### `/guias/cuanto-cuesta-un-cuadro-original-en-chile`
+
+Antes (28d documentado al test 2026-11-08): 0 clics / 9 impr / CTR 0.00 % / pos 4.3; medición 14 d 2026-11-23: 0/8, pos 8.1. Consulta objetivo: «cuánto cuesta un cuadro original en Chile».
+Title `Cuánto cuesta un cuadro original en Chile y por qué` → `Cuánto cuesta un cuadro pintado a mano en Chile: factores` (57). `metaDescription` `Qué mueve el valor de un cuadro original: tamaño, soporte, tiempo, trayectoria, marco y despacho. Sin cifras: aprende a pedir el monto con claridad.` (144) → `Qué define el valor de un cuadro pintado a mano: tamaño, soporte, tiempo, trayectoria, marco y despacho. Sin cifras: qué preguntar antes de comprar.` (148). El campo `description` (lead) y el H1 (`Cuánto cuesta un cuadro original en Chile`) no cambian. Sigue sin cifras. `modified` y lastmod: 2026-11-08 → 2026-12-21.
+Modelo: claude-opus-5-5. Aplicado 2026-12-21. Medir 2027-01-04 (14 d).
+
+### `/artistas-chilenas/magdalena-mira`
+
+Antes (28d documentado al boost 2026-11-30, corte 28/11): 0 clics / 138 impr / pos 9.4. Queries 90 d: «magdalena mira» 36 impr p2,2; «magdalena mira mena» 8 impr p5,2; «magdalena mira obras» 1 impr p4,0.
+TITLE `Magdalena Mira, pintora y escultora (1859-1930)` (52) → `Magdalena Mira Mena (1859-1930): pintora y escultora` (52). DESCRIPTION `Magdalena Mira Mena (1859-1930), pintora y escultora chilena. Biografía, medalla de oro de 1884 y dónde ver su obra en el Museo Nacional de Bellas Artes.` (152) → `Magdalena Mira Mena (1859-1930), pintora y escultora chilena: biografía, obras como La hermana de la caridad, su hermana Aurora Mira y dónde ver su obra.` (153). H1 (`Magdalena Mira`), kicker, cuerpo y FAQ intactos. Hechos de la meta ya están en la página (La hermana de la caridad, Aurora Mira). `modified` 2026-11-30 → 2026-12-21; lastmod 2026-11-04 → 2026-12-21.
+Modelo: claude-opus-5-5. Aplicado 2026-12-21. Medir 2027-01-04 (14 d).
+
 ## 2026-12-16 — Contenido nuevo: resumen y FAQ en el perfil de Henriette Petit
 
 ### `/artistas-chilenas/henriette-petit`

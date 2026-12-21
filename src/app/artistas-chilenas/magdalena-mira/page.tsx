@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ProfilePage, perfilMetadata } from "../ui";
 
-const TITLE = "Magdalena Mira, pintora y escultora (1859-1930)";
+const TITLE = "Magdalena Mira Mena (1859-1930): pintora y escultora";
 const DESCRIPTION =
-  "Magdalena Mira Mena (1859-1930), pintora y escultora chilena. Biografía, medalla de oro de 1884 y dónde ver su obra en el Museo Nacional de Bellas Artes.";
+  "Magdalena Mira Mena (1859-1930), pintora y escultora chilena: biografía, obras como La hermana de la caridad, su hermana Aurora Mira y dónde ver su obra.";
 
 export const metadata = perfilMetadata({
   title: TITLE,
@@ -51,7 +51,7 @@ export default function MagdalenaMiraPage() {
   return (
     <ProfilePage
       slug="magdalena-mira"
-      modified="2026-11-30"
+      modified="2026-12-21"
       h1="Magdalena Mira"
       kicker="Pintora y escultora de Santiago. Nació el 30 de mayo de 1859 y murió en la misma ciudad el 14 de octubre de 1930."
       description={DESCRIPTION}
