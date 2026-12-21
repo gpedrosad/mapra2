@@ -2,6 +2,18 @@
 
 Cada entrada: URL, consulta objetivo, métricas antes (GSC, sc-domain:mpedrosa.studio), cambio, fecha y fecha de medición (+14 días).
 
+## 2026-12-21 — Lote CTR 2026-12-21: impresionismo figurativo, cuánto cuesta un cuadro y Magdalena Mira
+
+Solo snippets (title + meta). H1, cuerpo, menú, nav y home intactos. Copy: claude-opus-5-5. Aplicado 2026-12-21. Medir 2027-01-04 (14 d). GSC OAuth no está en este entorno; 28d = última cifra documentada.
+
+| URL | Consulta | Antes (clics/impr/CTR/pos) | Title antes → después | Description antes → después |
+|---|---|---|---|---|
+| /guias/que-es-el-impresionismo-figurativo | impresionismo figurativo | 1/35/2.86 %/5.2 (28d 2026-11-05..12-02) | "Impresionismo figurativo: qué es, rasgos y ejemplos" → "Impresionismo figurativo: qué es y cómo reconocerlo" | "Reconoce el impresionismo figurativo: figura reconocible, pincelada suelta y luz del momento, con ejemplos de bosque y casas de día y de noche." → "Qué es el impresionismo figurativo y cómo reconocerlo: figura reconocible, pincelada suelta y luz del momento, con ejemplos al óleo de bosque y casas." |
+| /guias/cuanto-cuesta-un-cuadro-original-en-chile | cuánto cuesta un cuadro original en Chile | 0/9/0 %/4.3 (28d al 2026-11-08) | "Cuánto cuesta un cuadro original en Chile y por qué" → "Cuánto cuesta un cuadro pintado a mano en Chile: factores" | "Qué mueve el valor de un cuadro original: tamaño, soporte, tiempo, trayectoria, marco y despacho. Sin cifras: aprende a pedir el monto con claridad." → "Qué define el valor de un cuadro pintado a mano: tamaño, soporte, tiempo, trayectoria, marco y despacho. Sin cifras: qué preguntar antes de comprar." |
+| /artistas-chilenas/magdalena-mira | magdalena mira; magdalena mira mena; magdalena mira obras | 0/138/0 %/9.4 (28d al 2026-11-28) | "Magdalena Mira, pintora y escultora (1859-1930)" → "Magdalena Mira Mena (1859-1930): pintora y escultora" | "Magdalena Mira Mena (1859-1930), pintora y escultora chilena. Biografía, medalla de oro de 1884 y dónde ver su obra en el Museo Nacional de Bellas Artes." → "Magdalena Mira Mena (1859-1930), pintora y escultora chilena: biografía, obras como La hermana de la caridad, su hermana Aurora Mira y dónde ver su obra." |
+
+H1: la guía de precio (`Cuánto cuesta un cuadro original en Chile`) y Magdalena Mira (`Magdalena Mira`) no cambian. La de impresionismo no tiene `h1` propio: el H1 visible sigue a `title`. Sin precios. `modified` / lastmod 2026-12-21.
+
 ## 2026-12-05 — CTR 2026-12-05: perfil de Totoy Zamudio
 
 Search Console (último día completo 2026-12-04). 90d: 38 clics / 1.619 impr / CTR 2.35 % / pos 11.9. 7d (2026-11-28..2026-12-04): 9 clics / 262 impr / CTR 3.44 % / pos 14.6 vs prev7 (2026-11-21..2026-11-27): 4 clics / 226 impr / CTR 1.77 % / pos 16.5. Copy: claude-opus-5-5 (effort high) vía API de Anthropic, revisado y aplicado por Grok Bot. No se tocaron páginas editadas en los últimos 7 días ni las del test Opus 11-08 (medición 28 d el 2026-12-06). Medir 2026-12-19 (14 d).
