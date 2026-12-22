@@ -1,5 +1,9 @@
 # SEO Changelog — mpedrosa.studio
 
+## 2026-12-22 — SEO contenido nuevo (refuerzo /artistas-chilenas/celia-castro)
+- **Página nueva**: ninguna (sin huecos reales sin canibalización).
+- **Refuerzo**: `/artistas-chilenas/celia-castro`. Se agregó sección de obras, estilo y colecciones (usando exclusivamente hechos verificados del MNBA / Artistas Visuales Chilenos) y 3 FAQs con `FAQPage` JSON-LD. `modified` actualizado a `2026-12-22`. Sin cambios en home, menú principal, title/meta/H1 ni precios.
+
 ## 2026-12-21 — Lote CTR 2026-12-21: impresionismo figurativo, cuánto cuesta un cuadro y Magdalena Mira
 
 Solo snippets (title + meta). Cuerpo, menú, nav y home intactos. H1 de la guía de precio y de Magdalena Mira intactos; en impresionismo no hay `h1` propio y el H1 visible sigue al title. Sin páginas nuevas y sin cifras de precio. Copy: claude-opus-5-5. Aplicado 2026-12-21. Medir 2027-01-04 (14 d).

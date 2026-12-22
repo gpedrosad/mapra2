@@ -11,11 +11,39 @@ export const metadata = perfilMetadata({
   slug: "celia-castro",
 });
 
+const FAQS = [
+  {
+    question: "¿Quién fue Celia Castro?",
+    answer: "Celia Castro fue una pintora chilena. Nació en 1860 en Quillota y murió el 11 de junio de 1930 en Viña del Mar. Estudió en Quillota con Juan Francisco González y en la Academia de Pintura de Santiago con Pedro Ohlsen y Pedro Lira. En 1889 viajó a París con Pedro Lira y obtuvo una Tercera Medalla en la Exposición Universal de esa ciudad. A principios de 1901 se convirtió en la primera mujer pensionada por el Estado chileno para estudiar arte en Europa. En París estudió con Jean-Paul Laurens en la Académie Julian y expuso en el Salón de la Société des Artistes Français. En 1927 regresó definitivamente a Chile y abrió un taller en Valparaíso, donde tuvo como alumnos a René Tornero, Jim Mendoza, Chela Lira y Roko Matjasic.",
+  },
+  {
+    question: "¿Dónde se pueden ver obras y pinturas de Celia Castro?",
+    answer: "Sus obras se conservan en cinco colecciones públicas de Chile: el Museo Nacional de Bellas Artes (Santiago), el Museo Municipal de Valparaíso, el Museo O’Higginiano y de Bellas Artes de Talca, la Pinacoteca de la Universidad de Concepción y la Pinacoteca del Banco Central de Chile (Santiago). En el Museo Nacional de Bellas Artes se encuentra «Vieja» (1890). Su obra ha participado en exposiciones como «Desacatos. Prácticas artísticas femeninas 1835-1938» y «El bien común» (ambas de 2017), «Luchas por el arte» (2022-2024) y «145 años: historias de una colección» (2025-2026). No todas las piezas están siempre exhibidas, por lo que conviene consultar a cada institución antes de visitarla.",
+  },
+  {
+    question: "¿Qué temas pintaba Celia Castro y por qué fue pionera en Chile?",
+    answer: "Celia Castro cultivó el retrato, el paisaje y la naturaleza muerta, y se destacó especialmente en este último género. Por eso su obra fue incluida en la exposición «Maestros chilenos de la naturaleza muerta» (1978). Fue pionera por ser la primera mujer pensionada por el Estado chileno para estudiar arte en Europa, beca que obtuvo a principios de 1901. Antes había reunido una trayectoria destacada en los salones:\n- 1884: premios de 2ª clase en Santiago y de 1ª clase en Valparaíso.\n- 1887: primeras medallas en dibujo y en pintura.\n- 1888: 3ª medalla en la Exposición General, diploma especial de honor y premio aplauso del jurado.\n- 1889: 3ª medalla en París.\n- 1896: Premio de Género del Certamen Edwards y Premio del Certamen Maturana en el Salón Oficial.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: f.answer,
+    },
+  })),
+};
+
 export default function CeliaCastroPage() {
   return (
     <ProfilePage
       slug="celia-castro"
-      modified="2026-12-01"
+      modified="2026-12-22"
       h1="Celia Castro"
       kicker="Pintora de Quillota, una de las primeras profesionales del país. Nació en 1860 y murió en Viña del Mar el 11 de junio de 1930."
       description={DESCRIPTION}
@@ -116,6 +144,24 @@ export default function CeliaCastroPage() {
         profesional en un sistema que apenas empezaba a abrirles la puerta a
         las mujeres.
       </p>
+      <h2 className="text-2xl font-semibold text-ink pt-2">Obras, estilo y colecciones de Celia Castro</h2>
+      <p>
+        La obra de Celia Castro se desarrolló en tres géneros: el retrato, el paisaje y la naturaleza muerta. Según el catálogo Artistas Visuales Chilenos del Museo Nacional de Bellas Artes, fue en la naturaleza muerta donde más se destacó. Se formó primero en Quillota con Juan Francisco González y luego en la Academia de Pintura de Santiago con Pedro Ohlsen y Pedro Lira. Esa base académica sostiene una producción que obtuvo distinciones tempranas en los salones nacionales. Entre sus pinturas documentadas figura «Vieja» (1890), perteneciente a la colección del Museo Nacional de Bellas Artes y exhibida en muestras como «El bien común» (2017).
+      </p>
+      <p>
+        Hoy sus pinturas forman parte de cinco colecciones públicas chilenas: el Museo Nacional de Bellas Artes (Santiago), el Museo Municipal de Valparaíso, el Museo O’Higginiano y de Bellas Artes de Talca, la Pinacoteca de la Universidad de Concepción y la Pinacoteca del Banco Central de Chile (Santiago). Su obra se ha revisado de forma sostenida en el Museo Nacional de Bellas Artes, que la incluyó en «Luchas por el arte. Mapa de relaciones y disputas por la hegemonía del arte (1843-1933)» (2022-2024) y en «145 años: historias de una colección» (2025-2026). Estas exposiciones confirman su lugar en la historia de la pintura chilena.
+      </p>
+      <h2 className="text-2xl font-semibold text-ink pt-2">Preguntas frecuentes sobre Celia Castro</h2>
+      {FAQS.map((faq) => (
+        <div key={faq.question}>
+          <h3 className="text-lg font-semibold text-ink pt-2">{faq.question}</h3>
+          <p>{faq.answer}</p>
+        </div>
+      ))}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
       <h2 className="text-2xl font-semibold text-ink pt-2">Cómo leerla hoy</h2>
       <p>
         Conviene separar dos hechos que a veces se juntan. Castro es pionera y
