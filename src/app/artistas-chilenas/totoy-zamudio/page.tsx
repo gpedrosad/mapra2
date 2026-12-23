@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ProfilePage, perfilMetadata } from "../ui";
 
-const TITLE = "Totoy Zamudio: biografía del pintor chileno (Santiago, 1972)";
+const TITLE = "Totoy Zamudio (1972): biografía del pintor de los monos";
 const DESCRIPTION =
-  "Conoce la biografía de Totoy Zamudio (José Manuel Zamudio), pintor nacido en Santiago en 1972: estudios en Finis Terrae y Barcelona, exposiciones y obra.";
+  "Totoy Zamudio, pintor chileno (Santiago, 1972): dejó Ingeniería en Acuicultura por el arte, estudió en Finis Terrae y Barcelona y expone desde 1998.";
 
 export const metadata = perfilMetadata({
   title: TITLE,

@@ -27,6 +27,16 @@ const FAQS = [
     answer:
       "Hay obras suyas en el Museo Nacional de Bellas Artes, en la colección Philips y en la Casona Santa Rosa de Apoquindo. Su obra no se vende en este sitio.",
   },
+  {
+    question: "¿Dónde estudió Henriette Petit?",
+    answer:
+      "Se inició en el taller de Juan Francisco González y en 1914 entró a la Escuela de Bellas Artes de Santiago, donde fue condiscípula de Camilo Mori y de Sara Malvar. En 1926, en París, asistió a talleres de croquis, dibujo y pintura en la Académie de la Grande Chaumière y tomó clases con Fernand Léger y Amédée Ozenfant, entre otros.",
+  },
+  {
+    question: "¿Con quién se casó Henriette Petit?",
+    answer:
+      "En 1927 se casó con el pintor Luis Vargas Rosas, con quien había cofundado el Grupo Montparnasse en 1923. Vicente Huidobro fue padrino de matrimonio. La pareja vivió en París hasta 1939 y volvió a Chile al estallar la Segunda Guerra Mundial.",
+  },
 ];
 
 const faqLd = {
@@ -46,7 +56,7 @@ export default function HenriettePetitPage() {
   return (
     <ProfilePage
       slug="henriette-petit"
-      modified="2026-12-16"
+      modified="2026-12-23"
       h1="Henriette Petit"
       kicker="Enriqueta Petit, pintora del Grupo Montparnasse. Nació en Santiago el 3 de marzo de 1894 y murió en la misma ciudad el 9 de diciembre de 1983."
       description={DESCRIPTION}
@@ -153,6 +163,16 @@ export default function HenriettePetitPage() {
         y contornos oscuros, fuertes y expresivos. Hoy hay obras suyas en el
         Museo Nacional de Bellas Artes, en la colección Philips y en la Casona
         Santa Rosa de Apoquindo.
+      </p>
+      <h2 className="text-2xl font-semibold text-ink pt-2">Henriette Petit en fechas: de Santiago a París y de vuelta</h2>
+      <p>
+        Henriette Petit nació en Santiago el 3 de marzo de 1894. Llegó a la pintura por el taller de Juan Francisco González, gracias a Marta Villanueva. En 1914 entró a la Escuela de Bellas Artes, donde fue condiscípula de Camilo Mori y de Sara Malvar. En 1920 hizo un primer viaje de un año a Europa, con sus hermanas. En París vio una muestra póstuma de Paul Cézanne. De ese tiempo es La petite chilienne (1921), el retrato en bronce que le hizo Émile Antoine Bourdelle. En 1923, de vuelta en Chile, participó en la formación del Grupo Montparnasse, que expuso en Santiago ese mismo año.
+      </p>
+      <p>
+        En 1926 volvió a París. Siguió talleres en la Académie de la Grande Chaumière y tomó clases con Fernand Léger y Amédée Ozenfant, entre otros. En 1927 se casó con el pintor Luis Vargas Rosas, con Vicente Huidobro como padrino. El Museo Nacional de Bellas Artes fija su período más fértil entre 1920 y 1926, y la mayor parte de su obra la hizo en Francia. En 1939, al estallar la Segunda Guerra Mundial, la pareja volvió a Chile y Petit solo pintó de manera esporádica. El taller de París quedó cerrado hasta una última visita breve, en 1963. Murió en Santiago el 9 de diciembre de 1983.
+      </p>
+      <p>
+        En vida tuvo pocas individuales, y llegaron tarde: una sala de la Universidad de Chile en 1967, la Casa de la Cultura del Ministerio de Educación en 1974 y Sala 4 Centro en 1977. La relectura más amplia vino del Museo Nacional de Bellas Artes, con Reactivando la memoria: Henriette Petit (1894-1983), entre 1996 y 1997, y con Desacatos, en 2017. Para el contexto de otras mujeres que pintaron en ese tramo, sigue el hilo en <Link href="/mujeres-artistas-chilenas" className="text-brand underline">mujeres artistas chilenas</Link>.
       </p>
       <h2 className="text-2xl font-semibold text-ink pt-2">Preguntas frecuentes sobre Henriette Petit</h2>
       {FAQS.map((faq) => (

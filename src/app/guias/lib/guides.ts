@@ -54,12 +54,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "oleo-vs-acrilico",
-    title: "Óleo vs acrílico: diferencias al comprar una pintura",
+    title: "Óleo o acrílico: diferencias, duración y cómo distinguirlos",
     h1: "Óleo vs acrílico para comprar arte",
     description:
       "Diferencias entre óleo y acrílico al comprar arte original: secado, superficie, duración y qué mirar en la tela.",
     metaDescription:
-      "Secado, brillo, olor, duración y cuidado: cómo comparar un óleo y un acrílico al comprar arte original y qué preguntar antes de colgarlo.",
+      "El óleo une el pigmento con aceite secante y seca lento; el acrílico, con resina al agua y seca rápido. Qué dura más y cómo saber cuál tiene un cuadro.",
     imageKey: "mujer",
     imageAlt: "Pintura al óleo de Marcela Pedrosa",
     ctaTitle: "¿Buscas un óleo para tu casa?",

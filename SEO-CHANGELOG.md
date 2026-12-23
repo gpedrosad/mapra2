@@ -1,5 +1,36 @@
 # SEO Changelog — mpedrosa.studio
 
+## 2026-12-23 — Corrida SEO combinada (CTR + refuerzo)
+
+**Datos GSC** (último día 2026-12-22): 7 d 0 clics / 189 impr / pos 8.9; prev7 6 clics / 160 impr / pos 12.1; 90 d 44 clics / 2028 impr / CTR 2,17 % / pos 12.0.
+
+### Bloque A — CTR (solo snippet, H1 sin cambios)
+- `/guias/oleo-vs-acrilico` (src/app/guias/lib/guides.ts)
+  - title: «Óleo vs acrílico: diferencias al comprar una pintura» → «Óleo o acrílico: diferencias, duración y cómo distinguirlos»
+  - metaDescription → «El óleo une el pigmento con aceite secante y seca lento; el acrílico, con resina al agua y seca rápido. Qué dura más y cómo saber cuál tiene un cuadro.»
+  - Motivo: el encuadre de compra (test 08/11) no capta la intención comparativa; 0 clics / 171 impr (28 d), pos 11.7.
+- `/artistas-chilenas/totoy-zamudio` (TITLE/DESCRIPTION en page.tsx)
+  - title: «Totoy Zamudio: biografía del pintor chileno (Santiago, 1972)» → «Totoy Zamudio (1972): biografía del pintor de los monos»
+  - description → «Totoy Zamudio, pintor chileno (Santiago, 1972): dejó Ingeniería en Acuicultura por el arte, estudió en Finis Terrae y Barcelona y expone desde 1998.»
+  - Motivo: CTR 2,22 % en pos 7.8 (28 d: 2/90). El rasgo distintivo y el arco biográfico se usan como gancho. Consultas de familia sin atender a propósito.
+
+### Bloque B1 — Página nueva
+- Skip: no hay consultas con volumen sin URL dueña.
+
+### Bloque B2 — Refuerzo
+- `/artistas-chilenas/henriette-petit` (28 d: 26 impr, pos 15.1; impr 7 d 5→10). Se agrega el H2 «Henriette Petit en fechas: de Santiago a París y de vuelta» (3 párrafos) antes de las FAQ, más 2 FAQs (estudios, matrimonio) que entran al JSON-LD FAQPage. Solo hechos ya presentes en la página. Enlace interno nuevo: /mujeres-artistas-chilenas. modified → 2026-12-23. Title, meta y H1 sin cambios.
+- **Pendiente de verificación:** la página dice «Después de su muerte, en 1980, la Sala BHC hizo una retrospectiva», pero la fecha de muerte es 1983. No se usó en el refuerzo. Revisar contra la ficha del MNBA o de artistasvisualeschilenos.cl antes de corregir.
+
+### Bloque B3 — Ajustes
+- src/lib/sitemap-lastmod.ts: /artistas-chilenas/henriette-petit → 2026-12-23.
+- Sin cambios en hubs, menú, home ni URLs congeladas (celia-castro, magdalena-mira, cuanto-cuesta-un-cuadro-original-en-chile, que-es-el-impresionismo-figurativo).
+
+### Congelamientos nuevos
+- /guias/oleo-vs-acrilico y /artistas-chilenas/totoy-zamudio: medición CTR el 2027-01-06.
+- /artistas-chilenas/henriette-petit: contenido 23/12, congelada hasta 2026-12-30.
+
+_Aplicación: ejecutor Fase 2B. PR en rama seo/2026-12-23-combinado. lastmod de sitemap actualizado solo para /artistas-chilenas/henriette-petit (cambio de cuerpo); los snippets de óleo vs acrílico y Totoy no cambian cuerpo ni fechas._
+
 ## 2026-12-22 — SEO contenido nuevo (refuerzo /artistas-chilenas/celia-castro)
 - **Página nueva**: ninguna (sin huecos reales sin canibalización).
 - **Refuerzo**: `/artistas-chilenas/celia-castro`. Se agregó sección de obras, estilo y colecciones (usando exclusivamente hechos verificados del MNBA / Artistas Visuales Chilenos) y 3 FAQs con `FAQPage` JSON-LD. `modified` actualizado a `2026-12-22`. Sin cambios en home, menú principal, title/meta/H1 ni precios.
