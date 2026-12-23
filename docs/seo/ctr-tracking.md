@@ -2,6 +2,23 @@
 
 Cada entrada: URL, consulta objetivo, métricas antes (GSC, sc-domain:mpedrosa.studio), cambio, fecha y fecha de medición (+14 días).
 
+## 2026-12-23 — Test CTR: óleo vs acrílico y Totoy Zamudio
+
+Modelo: claude-opus-5-5 · Fecha del cambio: 2026-12-23 · Medir: 2027-01-06 (14 d) · Ventana base: 28 d 2026-11-25..2026-12-22
+
+### /guias/oleo-vs-acrilico
+- Consulta objetivo: «diferencia entre acrilico y oleo» (0/2, p9.5). Secundarias: «pintura al óleo o acrílico» (0/5, p44.8), «oleo vs acrilico» (0/3, p37.3), «acrilico o oleo» (0/2, p24)
+- Antes (28 d): 171 impr · 0 clics · CTR 0,0 % · pos 11.7 (impr 7 d 32 → 83)
+- Cambio: title «Óleo vs acrílico: diferencias al comprar una pintura» → «Óleo o acrílico: diferencias, duración y cómo distinguirlos». La meta pasa de listar temas a adelantar la respuesta (aceite secante vs resina al agua, secado lento vs rápido, qué dura más, cómo saber cuál tiene un cuadro). H1 sin cambios.
+- Historial: segundo test de snippet (anterior 08/11, encuadre de compra, sin clics).
+
+### /artistas-chilenas/totoy-zamudio
+- Consulta objetivo: «totoy zamudio biografia» (1/23, p7.7). Secundaria: «totoy zamudio» (0/6, p15.2)
+- Antes (28 d): 90 impr · 2 clics · CTR 2,22 % · pos 7.8
+- Cambio: title «Totoy Zamudio: biografía del pintor chileno (Santiago, 1972)» → «Totoy Zamudio (1972): biografía del pintor de los monos». La meta pasa a «Totoy Zamudio, pintor chileno (Santiago, 1972): dejó Ingeniería en Acuicultura por el arte, estudió en Finis Terrae y Barcelona y expone desde 1998.» H1 sin cambios.
+- Historial: el test anterior (05/12) se cierra a los 18 d, sin medición limpia. La base de 28 d mezcla días previos y posteriores a ese cambio; comparar el 06/01 contra esta base y contra los 14 d posteriores al 23/12.
+- Consultas «totoy zamudio esposa/hijos» excluidas a propósito: no hay datos verificados de familia.
+
 ## 2026-12-21 — Lote CTR 2026-12-21: impresionismo figurativo, cuánto cuesta un cuadro y Magdalena Mira
 
 Solo snippets (title + meta). H1, cuerpo, menú, nav y home intactos. Copy: claude-opus-5-5. Aplicado 2026-12-21. Medir 2027-01-04 (14 d). GSC OAuth no está en este entorno; 28d = última cifra documentada.
